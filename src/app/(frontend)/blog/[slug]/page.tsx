@@ -9,13 +9,7 @@ import LexicalContent from '@/components/LexicalContent'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 
-export const revalidate = 60
-
-export async function generateStaticParams() {
-  const payload = await getPayloadClient()
-  const { docs } = await payload.find({ collection: 'posts', limit: 100, select: { slug: true } })
-  return docs.map((doc) => ({ slug: doc.slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params

@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 import { getPayloadClient } from '../../../lib/payload'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
   const pages = await payload.find({

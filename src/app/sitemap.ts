@@ -24,13 +24,20 @@ async function fetchAllDocs<T extends { slug: string; updatedAt: string }>(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const payload = await getPayloadClient()
   const baseUrl = SITE_URL
 
-  const [projectDocs, postDocs] = await Promise.all([
-    fetchAllDocs<{ slug: string; updatedAt: string }>(payload, 'projects'),
-    fetchAllDocs<{ slug: string; updatedAt: string }>(payload, 'posts'),
-  ])
+  let projectDocs: { slug: string; updatedAt: string }[] = []
+  let postDocs: { slug: string; updatedAt: string }[] = []
+
+  try {
+    const payload = await getPayloadClient()
+    ;[projectDocs, postDocs] = await Promise.all([
+      fetchAllDocs<{ slug: string; updatedAt: string }>(payload, 'projects'),
+      fetchAllDocs<{ slug: string; updatedAt: string }>(payload, 'posts'),
+    ])
+  } catch {
+    // DB not available during build
+  }
 
   const staticPages = [
     '',

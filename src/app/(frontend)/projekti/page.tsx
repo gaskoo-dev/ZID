@@ -4,7 +4,7 @@ import type { ProjectCard } from '@/components/ProjectsList'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
