@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZID — Brand Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F5F1EE;
+      --bg-alt:      #E6DAD4;
+      --bg-dark:     #3D2E29;
+      --brand:       #B69D90;
+      --brand-light: #CDB9AF;
+      --brand-dark:  #695248;
+      --text:        #4E3D36;
+      --text-muted:  #6F625C;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 3rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--bg-alt);
+    }
+
+    .header .logo {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 3.5rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--bg-dark);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .header .logo em {
+      color: var(--brand-dark);
+      font-style: italic;
+    }
+
+    .header p {
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 500;
+    }
+
+    /* Section title */
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .block {
+      margin-bottom: 3.5rem;
+    }
+
+    /* Color grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .swatch-color {
+      height: 80px;
+    }
+
+    .swatch-info {
+      padding: 0.625rem 0.75rem;
+      background: white;
+    }
+
+    .swatch-name {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+      font-weight: 400;
+    }
+
+    .swatch-hex {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.03em;
+      font-family: monospace;
+    }
+
+    /* Font showcase */
+    .font-block {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--bg-alt);
+    }
+
+    .font-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .font-display-sample {
+      font-family: 'Bodoni Moda', serif;
+    }
+
+    .font-display-sample .s1 { font-size: 2.5rem; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; color: var(--bg-dark); }
+    .font-display-sample .s2 { font-size: 1.5rem; font-weight: 400; font-style: italic; color: var(--brand-dark); letter-spacing: -0.01em; }
+    .font-display-sample .s3 { font-size: 1rem; font-weight: 500; color: var(--text-muted); margin-top: 0.5rem; }
+
+    .font-sans-sample {}
+    .font-sans-sample .s1 { font-size: 1rem; font-weight: 300; color: var(--text); line-height: 1.7; }
+    .font-sans-sample .s2 { font-size: 0.9375rem; font-weight: 400; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.7; }
+    .font-sans-sample .s3 { font-size: 0.8125rem; font-weight: 600; color: var(--brand-dark); margin-top: 0.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .font-meta {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bg-alt);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .font-meta span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .font-meta strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Divider */
+    hr {
+      border: none;
+      border-top: 1px solid var(--bg-alt);
+      margin: 2rem 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--bg-alt);
+      font-size: 0.75rem;
+      color: var(--brand);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">Z<em>I</em>D</div>
+      <p>Brand Guidelines</p>
+    </div>
+
+    <!-- Paleta boja -->
+    <div class="block">
+      <div class="section-title">Paleta boja</div>
+
+      <div class="section-title" style="margin-top:0; margin-bottom:0.75rem; font-size:0.625rem; color:var(--text-muted);">Pozadine</div>
+      <div class="color-grid" style="margin-bottom:1.5rem;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F5F1EE;"></div>
+          <div class="swatch-info"><div class="swatch-name">Osnovna</div><div class="swatch-hex">#F5F1EE</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#E6DAD4;"></div>
+          <div class="swatch-info"><div class="swatch-name">Alternativna</div><div class="swatch-hex">#E6DAD4</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#3D2E29;"></div>
+          <div class="swatch-info"><div class="swatch-name">Tamna</div><div class="swatch-hex">#3D2E29</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2A1F1B;"></div>
+          <div class="swatch-info"><div class="swatch-name">Najtamnija</div><div class="swatch-hex">#2A1F1B</div></div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:0; margin-bottom:0.75rem; font-size:0.625rem; color:var(--text-muted);">Brand boje</div>
+      <div class="color-grid" style="margin-bottom:1.5rem;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#CDB9AF;"></div>
+          <div class="swatch-info"><div class="swatch-name">Brand svjetlija</div><div class="swatch-hex">#CDB9AF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B69D90;"></div>
+          <div class="swatch-info"><div class="swatch-name">Brand</div><div class="swatch-hex">#B69D90</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#695248;"></div>
+          <div class="swatch-info"><div class="swatch-name">Brand tamnija</div><div class="swatch-hex">#695248</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#7A5F53;"></div>
+          <div class="swatch-info"><div class="swatch-name">CTA</div><div class="swatch-hex">#7A5F53</div></div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:0; margin-bottom:0.75rem; font-size:0.625rem; color:var(--text-muted);">Tekst</div>
+      <div class="color-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4E3D36;"></div>
+          <div class="swatch-info"><div class="swatch-name">Primarni</div><div class="swatch-hex">#4E3D36</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#6F625C;"></div>
+          <div class="swatch-info"><div class="swatch-name">Prigušeni</div><div class="swatch-hex">#6F625C</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B69D90;"></div>
+          <div class="swatch-info"><div class="swatch-name">Svjetli</div><div class="swatch-hex">#B69D90</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FAF7F5; border:1px solid #E6DAD4;"></div>
+          <div class="swatch-info"><div class="swatch-name">Bijeli</div><div class="swatch-hex">#FAF7F5</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tipografija -->
+    <div class="block">
+      <div class="section-title">Tipografija</div>
+
+      <div class="font-block">
+        <div class="font-label">Display — naslovi</div>
+        <div class="font-display-sample">
+          <div class="s1">Kvalitetno dizajniran dom</div>
+          <div class="s2">je umjetničko djelo</div>
+          <div class="s3">Zorana Interior Design</div>
+        </div>
+        <div class="font-meta">
+          <span><strong>Font:</strong> Bodoni Moda</span>
+          <span><strong>Težine:</strong> 400, 500, 700</span>
+          <span><strong>Izvor:</strong> Google Fonts</span>
+        </div>
+      </div>
+
+      <div class="font-block">
+        <div class="font-label">Sans — tekst i UI</div>
+        <div class="font-sans-sample">
+          <div class="s1">Svaki projekt je jedinstvena priča — od prve skice do završnog detalja. Naš pristup temelji se na čistim linijama, pomno odabranoj rasvjeti i spoju unutarnjeg i vanjskog prostora.</div>
+          <div class="s2">Studio za uređenje i stiliziranje interijera gdje minimalizam susreće toplinu.</div>
+          <div class="s3">Kontaktiraj nas →</div>
+        </div>
+        <div class="font-meta">
+          <span><strong>Font:</strong> Poppins</span>
+          <span><strong>Težine:</strong> 300, 400, 500, 600</span>
+          <span><strong>Izvor:</strong> Google Fonts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">ZID — Zorana Interior Design &nbsp;·&nbsp; Brand Guidelines</div>
+
+  </div>
+</body>
+</html>

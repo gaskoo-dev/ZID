@@ -1,0 +1,49 @@
+:root {
+  --theme-bg: #F5F1EE;
+  --theme-elevation-0: #FAF7F5;
+  --theme-elevation-50: #F5F1EE;
+  --theme-elevation-100: #E6DAD4;
+  --theme-elevation-150: #D9CEC8;
+  --theme-elevation-200: #CDC1B9;
+  
+  --theme-primary-50: #F3EEEC;
+  --theme-primary-100: #E6DAD4;
+  --theme-primary-200: #D9CEC8;
+  --theme-primary-300: #CDB9AF;
+  --theme-primary-400: #B69D90;
+  --theme-primary-500: #A08578;
+  --theme-primary-600: #8A6E61;
+  --theme-primary-700: #745749;
+  --theme-primary-800: #5E4032;
+  --theme-primary-900: #48291B;
+
+  --theme-text: #4E3D36;
+  --theme-text-muted: #6F625C;
+}
+
+/* Base styles to align with Untitled UI minimalism */
+.app-header {
+  border-bottom: 1px solid var(--theme-elevation-150) !important;
+  background-color: var(--theme-elevation-0) !important;
+}
+
+.nav {
+  background-color: var(--theme-elevation-50) !important;
+}
+
+.btn--style-primary {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.card {
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+}
+
+/* Custom logo styling */
+.custom-logo span {
+    font-weight: 300;
+}
