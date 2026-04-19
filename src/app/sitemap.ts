@@ -16,7 +16,7 @@ async function fetchAllDocs<T extends { slug: string; updatedAt: string }>(
       page,
       select: { slug: true, updatedAt: true },
     })
-    all.push(...(result.docs as T[]))
+    all.push(...(result.docs as unknown as T[]))
     if (!result.hasNextPage) break
     page++
   }
