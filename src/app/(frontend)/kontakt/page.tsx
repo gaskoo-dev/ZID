@@ -6,7 +6,7 @@ import type { Form, Header as HeaderType, Footer as FooterType } from '../../../
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { SITE_URL } from '@/lib/constants'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()

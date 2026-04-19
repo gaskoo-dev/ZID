@@ -3,7 +3,7 @@ import { getPayloadClient, getMediaUrl } from '../../../lib/payload'
 import GalerijaClient from './GalerijaClient'
 import type { Photo } from './GalerijaClient'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()

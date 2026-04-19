@@ -3,7 +3,7 @@ import AboutClient from '@/components/AboutClient'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
