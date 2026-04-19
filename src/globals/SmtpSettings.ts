@@ -70,9 +70,6 @@ export const SmtpSettings: GlobalConfig = {
       name: 'password',
       type: 'text',
       label: 'Lozinka / App Password',
-      admin: {
-        type: 'password',
-      },
     },
     {
       name: 'notificationEmail',
