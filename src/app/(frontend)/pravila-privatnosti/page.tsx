@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
-import { getPayloadClient } from '../../../lib/payload'
+import { getMediaUrl, getPayloadClient } from '../../../lib/payload'
+import { SITE_URL } from '@/lib/constants'
 
 export const revalidate = 3600
 
@@ -19,9 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: page?.meta?.title || 'Pravila privatnosti | ZID Interijeri',
       description: page?.meta?.description || 'Naša pravila o zaštiti privatnosti i prikupljanju podataka.',
-      images: page?.meta?.image && typeof page.meta.image === 'object' && 'url' in page.meta.image
-        ? [{ url: (page.meta.image as { url: string }).url }]
-        : [{ url: '/ZID-logo.png' }],
+      images: [
+        {
+          url: page?.meta?.image ? getMediaUrl(page.meta.image) : `${SITE_URL}/ZID-logo.png`,
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
   }
 }

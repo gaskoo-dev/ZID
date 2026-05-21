@@ -1,6 +1,7 @@
 import { CollectionConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { revalidatePath } from 'next/cache'
+import { formatSlug } from '@/lib/formatSlug'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -15,6 +16,15 @@ export const Projects: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
   hooks: {
+    beforeValidate: [
+      ({ data }) => {
+        if (data?.title) {
+          data.slug = formatSlug(data.slug || data.title)
+        }
+
+        return data
+      },
+    ],
     afterChange: [
       ({ doc }) => {
         revalidatePath('/projekti')

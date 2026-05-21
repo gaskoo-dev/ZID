@@ -108,15 +108,13 @@ export default function Header({
                 <Image
                   src="/ZID-logo.png"
                   alt="ZID — Zorana Interior Design"
-                  width={72}
-                  height={64}
+                  fill
+                  sizes="72px"
                   priority
                   fetchPriority="high"
                   className="object-contain transition-all duration-700"
                   style={{
                     filter: light ? 'brightness(0) invert(1)' : 'none',
-                    height: '100%',
-                    width: 'auto',
                   }}
                 />
               </Link>
@@ -217,10 +215,10 @@ export default function Header({
                   <Image
                     src="/ZID-logo.png"
                     alt="ZID"
-                    width={45}
-                    height={40}
+                    fill
+                    sizes="45px"
                     className="object-contain"
-                    style={{ filter: 'brightness(0) invert(1)', opacity: 0.9, width: 'auto', height: 'auto' }}
+                    style={{ filter: 'brightness(0) invert(1)', opacity: 0.9 }}
                   />
                 </Link>
                 <button

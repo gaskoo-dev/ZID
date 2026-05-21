@@ -63,10 +63,10 @@ export default function Footer({
               <Image
                 src="/ZID-logo.png"
                 alt="ZID — Zorana Interior Design"
-                width={57}
-                height={52}
+                fill
+                sizes="57px"
                 className="object-contain"
-                style={{ filter: 'brightness(0) invert(1)', opacity: 0.85, width: 'auto', height: 'auto' }}
+                style={{ filter: 'brightness(0) invert(1)', opacity: 0.85 }}
               />
             </Link>
 

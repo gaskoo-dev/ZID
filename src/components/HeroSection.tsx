@@ -140,14 +140,15 @@ export default function HeroSection() {
           {/* Heading */}
           <motion.h1
             className="font-display text-white mb-6 text-balance"
-            style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)', lineHeight: 1.05, fontWeight: 400, letterSpacing: '-0.02em' }}
+            style={{ fontSize: 'clamp(2.3rem, 7vw, 3.5rem)', lineHeight: 1.20, fontWeight: 400, letterSpacing: '-0.02em' }}
             variants={fadeUp}
           >
-            Dizajn interijera
+            Interijeri koji stvaraju
             <br />
-            po vašoj{' '}
+            osjećaj prostora koji{' '}
+            <br />
             <em className="font-display" style={{ color: '#CDB9AF', fontStyle: 'italic' }}>
-              mjeri
+              djeluje prirodno za život
             </em>
           </motion.h1>
 
@@ -157,7 +158,8 @@ export default function HeroSection() {
             style={{ fontSize: 'clamp(1rem, 1.5vw, 1.125rem)', color: 'rgba(255,255,255,0.85)' }}
             variants={fadeUp}
           >
-            Pretvaramo vašu viziju u stvarnost, a vaš dom u mjesto u kojem zaista&nbsp;pripadate.
+            Pravi luksuz nije u količini detalja, već u osjećaju ravnoteže, svjetla i lakoće prostora.
+            Kroz Studio za dizajn interijera ZID stvaram prostore oblikovane načinom života, prirodnim materijalima i promišljenim detaljima — od prve ideje do realizacije.
           </motion.p>
 
           {/* CTAs */}

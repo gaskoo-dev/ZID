@@ -2,7 +2,7 @@ import { withPayload } from '@payloadcms/next/withPayload'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['room.wpstudio.one'],
+  allowedDevOrigins: ['room.wpstudio.one', 'localhost'],
   images: {
     remotePatterns: [
       {
@@ -21,8 +21,14 @@ const nextConfig: NextConfig = {
       {
         protocol: 'http',
         hostname: 'localhost',
-        port: '*',
-        pathname: '/**',
+        port: '3000',
+        pathname: '/api/media/file/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'localhost',
+        port: '3000',
+        pathname: '/api/media/file/**',
       },
       {
         protocol: 'https',

@@ -10,17 +10,17 @@ const values = [
   {
     icon: Sparkles,
     title: 'Čiste linije i sklad',
-    desc: 'Dizajn temeljen na ravnoteži i promišljenim detaljima koji stvaraju harmoničan prostor.',
+    desc: 'Kroz čiste linije, prirodne materijale i pažljivo balansirane detalje nastaju interijeri koji djeluju jednostavno, promišljeno i prirodno povezano s prostorom. Fokus je na svjetlu, teksturama i proporcijama koje prostoru daju osjećaj ravnoteže i trajnosti.',
   },
   {
     icon: Heart,
-    title: 'Personalizirani pristup',
-    desc: 'Svaki projekt odražava osobnost klijenta — funkcionalan, jedinstven i prilagođen načinu života.',
+    title: 'Personaliziran dizajn',
+    desc: 'Svaki prostor ima svoj ritam, način korištenja i karakter. Zato svaki projekt razvijam individualno, kroz razumijevanje prostora, svakodnevnih navika i osjećaja koji interijer treba stvarati ljudima koji u njemu borave. Rezultat su prostori oblikovani za stvarni život, a ne prolazne trendove.',
   },
   {
     icon: GraduationCap,
-    title: 'Stručno obrazovanje',
-    desc: 'Formalno obrazovanje u renomiranoj školi Mirjane Mikulec i višegodišnje iskustvo u praksi.',
+    title: 'Osjećaj za prostor',
+    desc: 'Kroz školovanje, iskustvo i dugogodišnji rad u interijerima razvila sam razumijevanje prostora, svjetla i načina na koji interijer funkcionira kroz svakodnevni život. Vjerujem u prostore koji djeluju smireno, prirodno i dugoročno ugodno za boravak, s jasno definiranim detaljima, organizacijom prostora i estetikom koja traje.',
   },
 ]
 
@@ -73,7 +73,7 @@ export default function AboutClient() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              Studio za uređenje i stiliziranje interijera gdje minimalizam susreće toplinu.
+              Interijer počinje atmosferom
             </motion.p>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function AboutClient() {
       {/* Main about */}
       <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-zid">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-14 lg:gap-16 xl:gap-20 items-start">
 
             {/* Image */}
             <motion.div
@@ -92,7 +92,7 @@ export default function AboutClient() {
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease }}
             >
-              <div className="relative aspect-[3/4] rounded-3xl overflow-hidden">
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
                 <Image
                   src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
                   alt="ZID — Zorana dizajnerica interijera"
@@ -132,39 +132,36 @@ export default function AboutClient() {
               </motion.h2>
 
               <motion.div
-                className="flex flex-col gap-4 mb-8"
+                className="flex flex-col gap-3 mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, ease, delay: 0.2 }}
               >
-                <p className="body-lg text-justify" style={{ lineHeight: 1.8 }}>
-                  Dizajnerica interijera i stilistica, školovana u renomiranoj školi Mirjane Mikulec.
-                  Nakon dugogodišnje karijere u financijama, odlučila sam slijediti svoju pravu
-                  strast — stvaranje interijera koji odišu elegancijom, funkcionalnošću i karakterom.
+                <p className="body-lg text-justify" style={{ fontSize: 'clamp(0.95rem, 1.05vw, 1.02rem)', lineHeight: 1.65 }}>
+Prije nego razmišljam o materijalima, namještaju ili bojama, razmišljam o osjećaju koji prostor treba stvarati.
+<br />
+<br />
+Kako će izgledati jutarnje svjetlo.
+<br />
+Kako će prostor funkcionirati kroz dan.
+<br />
+Hoće li djelovati mirno, povezano i prirodno za boravak.
                 </p>
-                <p className="body-lg text-justify" style={{ lineHeight: 1.8 }}>
-                  Moja estetika temelji se na čistim linijama, pomno odabranoj rasvjeti i spoju
-                  unutarnjeg i vanjskog prostora. Vjerujem da svaki prostor treba pričati priču
-                  svog vlasnika — personaliziran, ali istovremeno balansiran i skladan.
+                <p className="body-lg text-justify" style={{ fontSize: 'clamp(0.95rem, 1.05vw, 1.02rem)', lineHeight: 1.65 }}>
+Ja sam Zorana, dizajnerica interijera i stilistica te osnivačica Studija za dizajn interijera ZID.
+<br />
+<br />
+Iako sam profesionalni put započela u financijama, oduvijek me privlačio način na koji prostor utječe na svakodnevni život. Dizajn interijera postao je prirodan nastavak mog osjećaja za estetiku, organizaciju i sklad.
                 </p>
-                <p className="body-lg text-justify" style={{ lineHeight: 1.8 }}>
-                  Godinama sam kroz osobne projekte, renovacije i rad s klijentima razvijala
-                  prepoznatljiv stil koji kombinira dizajnerske komade, vrhunsku rasvjetu i
-                  prirodne elemente.
+                <p className="body-lg text-justify" style={{ fontSize: 'clamp(0.95rem, 1.05vw, 1.02rem)', lineHeight: 1.65 }}>
+Školovanje u renomiranoj školi Mirjane Mikulec dodatno je oblikovalo moj dizajnerski smjer, ali ono što me najviše vodi kroz svaki projekt jest osjećaj za prostor, svjetlo i način na koji ljudi žele živjeti u interijeru.
+<br />
+<br />
+Ne stvaram prostore oblikovane trendovima, već interijere koji imaju ravnotežu, karakter i osjećaj lakoće u svakodnevnom životu.
                 </p>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-              >
-                <Link href="/kontakt" className="btn btn-primary">
-                  Kontaktiraj nas
-                </Link>
-              </motion.div>
             </div>
           </div>
         </div>
@@ -193,18 +190,32 @@ export default function AboutClient() {
               Dobrodošli u{' '}
               <em>ZID studio</em>
             </motion.h2>
-            <motion.p
-              className="body-lg max-w-2xl mx-auto"
-              style={{ lineHeight: 1.8 }}
+            <motion.div
+              className="max-w-3xl mx-auto"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease, delay: 0.2 }}
             >
-              Studio za uređenje i stiliziranje interijera gdje minimalizam susreće toplinu,
-              a sklad prostora obogaćuje suptilna doza razigranosti. Naš cilj nije stvarati
-              katalog interijera, već domove i prostore s osobnošću.
-            </motion.p>
+              <p
+                className="font-display font-light mb-5"
+                style={{
+                  fontSize: 'clamp(1.4rem, 2.4vw, 2rem)',
+                  lineHeight: 1.35,
+                  color: 'var(--text)',
+                }}
+              >
+                Dobar prostor ne nastaje slučajno.
+              </p>
+              <p className="body-lg mb-4" style={{ lineHeight: 1.8 }}>
+                Iza svakog interijera stoji razumijevanje prostora, jasno planiranje i pažljivo
+                vođena realizacija, od prve ideje do izvedbe na terenu.
+              </p>
+              <p className="body-lg" style={{ lineHeight: 1.8 }}>
+                Kroz Studio za dizajn interijera ZID cilj mi je stvarati prostore koji djeluju
+                smireno, povezano i prirodno uklopljeno u način života ljudi koji u njima borave.
+              </p>
+            </motion.div>
           </div>
 
           {/* Values grid */}
@@ -225,7 +236,7 @@ export default function AboutClient() {
                   <Icon size={24} strokeWidth={1.5} />
                 </div>
                 <h3 className="heading-md mb-3">{title}</h3>
-                <p className="body-md text-justify">{desc}</p>
+                <p className="body-md text-justify" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>{desc}</p>
               </motion.div>
             ))}
           </div>

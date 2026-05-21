@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getPayloadClient, getMediaUrl } from '../../../lib/payload'
 import GalerijaClient from './GalerijaClient'
 import type { Photo } from './GalerijaClient'
+import { SITE_URL } from '@/lib/constants'
 
 export const revalidate = 60
 
@@ -20,9 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: page?.meta?.title || 'Galerija | ZID Interijeri',
       description: page?.meta?.description || 'Pogledajte naše odabrane projekte interijera.',
-      images: page?.meta?.image && typeof page.meta.image === 'object' && 'url' in page.meta.image && typeof (page.meta.image as { url: unknown }).url === 'string'
-        ? [{ url: (page.meta.image as { url: string }).url, width: 1200, height: 630 }]
-        : [{ url: '/ZID-logo.png', width: 1200, height: 630 }],
+      images: [
+        {
+          url: page?.meta?.image ? getMediaUrl(page.meta.image) : `${SITE_URL}/ZID-logo.png`,
+          width: 1200,
+          height: 630,
+        },
+      ],
     },
   }
 }
