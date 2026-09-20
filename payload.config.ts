@@ -1,7 +1,6 @@
 import { buildConfig } from 'payload'
 import type { SmtpSetting } from './payload-types'
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import sharp from 'sharp'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -18,6 +17,7 @@ import { FAQ } from './src/globals/FAQ'
 import { SmtpSettings } from './src/globals/SmtpSettings'
 import { updateTransport, getTransport, getFromName, getFromAddress } from './src/lib/emailTransport'
 import { sendContactEmails } from './src/lib/sendContactEmails'
+import { fullLexicalEditor } from './src/lib/fullLexicalEditor'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 
@@ -60,7 +60,7 @@ export default buildConfig({
   })),
   collections: [Users, Media, Projects, Posts, Categories, Pages, Gallery],
   globals: [Header, Footer, FAQ, SmtpSettings],
-  editor: lexicalEditor({}),
+  editor: fullLexicalEditor(),
   plugins: [
     formBuilderPlugin({
       fields: {

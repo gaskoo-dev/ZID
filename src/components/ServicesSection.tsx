@@ -1,117 +1,112 @@
 'use client'
 
-import { motion } from 'motion/react'
 import { Layers, Lightbulb, Package } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { motion } from 'motion/react'
+import type { ServicesHomeBlock } from '../../payload-types'
+import LexicalContent from '@/components/LexicalContent'
 import { ease, fadeUp, fadeUpFast, stagger } from '@/lib/animations'
 
-const services = [
-  {
-    icon: Layers,
-    title: 'Dizajn prostora',
-    desc: 'Stvaramo koncepte koji odražavaju vašu osobnost — od maketa i vizualizacija do gotovog tlocrta. Svaki projekt je jedinstven.',
-    detail: 'Tlocrisi · Vizualizacije · Koncepti',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Rasvjeta & atmosfera',
-    desc: 'Posebnu pažnju pridajemo rasvjeti kao ključnom elementu atmosfere. Pravo svjetlo čini dom toplim i pozivajućim.',
-    detail: 'Ambijentalna · Funkcionalna · Dekorativna',
-  },
-  {
-    icon: Package,
-    title: 'Nabava & realizacija',
-    desc: 'Nudimo usluge nabavke svih potrebnih elemenata za uređenje. Koordiniramo s izvođačima kako bi vaša vizija bila ispravno implementirana.',
-    detail: 'Namještaj · Detalji · Koordinacija',
-  },
-]
+type ServiceIcon = ServicesHomeBlock['services'][number]['icon']
 
-export default function ServicesSection() {
+const serviceIcons: Record<ServiceIcon, LucideIcon> = {
+  layers: Layers,
+  lightbulb: Lightbulb,
+  package: Package,
+}
+
+export default function ServicesSection({ content }: { content?: ServicesHomeBlock }) {
+  if (!content) return null
+
   return (
     <section id="sadrzaj" className="section" style={{ background: 'var(--bg)' }}>
       <div className="container-zid">
-
-        {/* Section header — staggered */}
         <motion.div
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
+          className="mb-16"
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          <div>
-            <motion.div className="section-badge mb-5" variants={fadeUpFast}>
-              Što nudimo
-            </motion.div>
-            <motion.h2 className="heading-xl text-balance" variants={fadeUp}>
-              Usluge dizajna
-              <br />
-              <em>prilagođene vama</em>
+          <motion.div className="section-badge mb-5" variants={fadeUpFast}>
+            {content.eyebrow}
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.8fr)] lg:items-start gap-2">
+            <motion.h2 className="heading-xl services-heading text-balance" variants={fadeUp}>
+              <span className="block xl:whitespace-nowrap">{content.heading}</span>
+              <em className="block xl:whitespace-nowrap">{content.accentHeading}</em>
             </motion.h2>
+
+            <motion.div className="body-lg w-full max-w-[20rem] justify-self-end text-justify lg:pt-1" variants={fadeUp}>
+              <LexicalContent content={content.introDescription} className="services-richtext" />
+            </motion.div>
           </div>
-          <motion.p className="body-lg max-w-md text-justify" variants={fadeUp}>
-            Svakom projektu pristupamo individualno. Vaša vizija i potrebe su naš
-            glavni fokus — pretočit ćemo ih u prostor u kojem ćete se osjećati kao kod kuće.
-          </motion.p>
         </motion.div>
 
-        {/* Service cards — staggered entrance + card-lift hover */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          {services.map(({ icon: Icon, title, desc, detail }) => (
-            <motion.div
-              key={title}
-              className="card p-8 group"
-              variants={fadeUp}
-              whileHover={{
-                y: -8,
-                boxShadow: '0 24px 48px -6px rgba(78, 61, 54, 0.18)',
-                transition: { duration: 0.35, ease },
-              }}
-            >
-              {/* Icon */}
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-[transform] duration-300 group-hover:scale-110"
-                style={{ background: 'var(--bg-alt)', color: 'var(--brand-dark)' }}
-              >
-                <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-              </div>
+          {content.services.map((service) => {
+            const Icon = serviceIcons[service.icon] ?? Layers
 
-              {/* Content */}
-              <h3 className="heading-md mb-3" style={{ color: 'var(--text)' }}>
-                {title}
-              </h3>
-              <p className="body-md mb-6 text-justify" style={{ lineHeight: 1.7 }}>
-                {desc}
-              </p>
-
-              {/* Tags */}
-              <div
-                className="font-sans"
-                style={{ fontSize: '0.75rem', color: 'var(--brand-dark)', letterSpacing: '0.08em', fontWeight: 500 }}
+            return (
+              <motion.div
+                key={service.id || service.title}
+                className="card p-8 group flex h-full flex-col"
+                variants={fadeUp}
+                whileHover={{
+                  y: -8,
+                  boxShadow: '0 24px 48px -6px rgba(78, 61, 54, 0.18)',
+                  transition: { duration: 0.35, ease },
+                }}
               >
-                {detail}
-              </div>
-            </motion.div>
-          ))}
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-[transform] duration-300 group-hover:scale-110"
+                  style={{ background: 'var(--bg-alt)', color: 'var(--brand-dark)' }}
+                >
+                  <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
+                </div>
+
+                <h3 className="heading-md mb-3" style={{ color: 'var(--text)' }}>
+                  {service.title}
+                </h3>
+                <div className="body-md text-justify" style={{ lineHeight: 1.7 }}>
+                  <LexicalContent content={service.description} className="services-richtext" />
+                </div>
+
+                <div
+                  className="font-sans mt-auto pt-6"
+                  style={{
+                    fontSize: '0.75rem',
+                    color: 'var(--brand-dark)',
+                    letterSpacing: '0.08em',
+                    fontWeight: 500,
+                  }}
+                >
+                  {service.detail}
+                </div>
+              </motion.div>
+            )
+          })}
         </motion.div>
 
-        {/* Bottom note */}
-        <motion.div
-          className="mt-12 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.85, delay: 0.4 }}
-        >
-          <p className="font-sans" style={{ fontSize: '0.9375rem', color: 'var(--text-muted)' }}>
-            Građevinski i konstrukcijski radovi nisu dio naše usluge — ali blisko surađujemo sa svim izvođačima.
-          </p>
-        </motion.div>
+        {content.bottomNote && (
+          <motion.div
+            className="mt-12 text-center font-sans"
+            style={{ fontSize: '0.9375rem', color: 'var(--text-muted)' }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.85, delay: 0.4 }}
+          >
+            <LexicalContent content={content.bottomNote} className="services-richtext" />
+          </motion.div>
+        )}
       </div>
     </section>
   )

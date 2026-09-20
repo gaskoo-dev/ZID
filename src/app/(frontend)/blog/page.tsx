@@ -3,6 +3,8 @@ import BlogList from '@/components/BlogList'
 import type { PostCard } from '@/components/BlogList'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
 export const revalidate = 60
 
@@ -38,6 +40,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogPage() {
   const payload = await getPayloadClient()
+
+  const { docs: pageDocs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'blog' } },
+    depth: 1,
+    limit: 1,
+  })
 
   // Fetch categories
   const { docs: categoriesDocs } = await payload.find({
@@ -77,5 +86,14 @@ export default async function BlogPage() {
     .filter((cat) => usedCategoryTitles.has(cat.title))
     .map((cat) => cat.title)]
 
-  return <BlogList posts={posts} categories={filteredCategories} />
+  const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+
+  return (
+    <>
+      {hero && <SubpageHeroSection content={hero} />}
+      <BlogList posts={posts} categories={filteredCategories} />
+      <SubpageCTASection content={cta} />
+    </>
+  )
 }

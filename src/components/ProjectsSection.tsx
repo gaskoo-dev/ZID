@@ -3,6 +3,9 @@
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import type { ProjectsHomeBlock } from '../../payload-types'
+import LexicalContent from '@/components/LexicalContent'
 import { ease, fadeUp, fadeIn, stagger } from '@/lib/animations'
 
 export interface ProjectCard {
@@ -13,14 +16,22 @@ export interface ProjectCard {
   img: string
 }
 
-export default function ProjectsSection({ projects }: { projects: ProjectCard[] }) {
+type Props = {
+  projects: ProjectCard[]
+  content?: ProjectsHomeBlock
+}
+
+export default function ProjectsSection({ projects, content }: Props) {
+  if (!content) return null
+  const ctaLabel = content.cta.label.replace(/\s*→\s*$/, '')
+
   return (
     <section className="section" style={{ background: 'var(--bg)' }}>
       <div className="container-zid">
 
         {/* Header */}
         <motion.div
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16"
+          className="mb-16 grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] md:items-end lg:gap-16"
           variants={stagger}
           initial="hidden"
           whileInView="visible"
@@ -28,15 +39,25 @@ export default function ProjectsSection({ projects }: { projects: ProjectCard[] 
         >
           <div>
             <motion.div className="section-badge mb-5" variants={fadeUp}>
-              Odabrani radovi
+              {content.eyebrow}
             </motion.div>
             <motion.h2 className="heading-xl" variants={fadeUp}>
-              Naši projekti
+              {content.heading}
             </motion.h2>
           </div>
-          <motion.div variants={fadeIn}>
-            <Link href="/projekti" className="btn btn-outline">
-              Projekti →
+          <motion.div className="flex w-full flex-col md:max-w-xl md:justify-self-end" variants={fadeIn}>
+            <LexicalContent
+              content={content.description}
+              className="services-richtext mb-6"
+            />
+            <Link href={content.cta.href} className="projects-cta self-end">
+              <span>{ctaLabel}</span>
+              <ArrowRight
+                className="projects-cta-arrow"
+                aria-hidden="true"
+                size={18}
+                strokeWidth={1.5}
+              />
             </Link>
           </motion.div>
         </motion.div>

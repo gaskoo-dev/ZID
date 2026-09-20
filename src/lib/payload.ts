@@ -12,15 +12,14 @@ function isSafeAbsoluteUrl(url: string): boolean {
 }
 
 export const getMediaUrl = (mediaObj: string | number | { url?: string | null } | null | undefined): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://room.wpstudio.one' // keep inline for tree-shaking safety in this utility
   if (typeof mediaObj === 'string') {
     if (isSafeAbsoluteUrl(mediaObj)) return mediaObj
-    if (mediaObj.startsWith('/')) return `${baseUrl}${mediaObj}`
+    if (mediaObj.startsWith('/')) return mediaObj
     return ''
   }
   if (typeof mediaObj === 'object' && mediaObj?.url) {
     if (isSafeAbsoluteUrl(mediaObj.url)) return mediaObj.url
-    if (mediaObj.url.startsWith('/')) return `${baseUrl}${mediaObj.url}`
+    if (mediaObj.url.startsWith('/')) return mediaObj.url
     return ''
   }
   return ''

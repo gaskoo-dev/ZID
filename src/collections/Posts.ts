@@ -1,7 +1,7 @@
 import { CollectionConfig } from 'payload'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { revalidatePath } from 'next/cache'
 import { formatSlug } from '@/lib/formatSlug'
+import { fullLexicalEditor } from '@/lib/fullLexicalEditor'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -102,7 +102,7 @@ export const Posts: CollectionConfig = {
     {
       name: 'content',
       type: 'richText',
-      editor: lexicalEditor({}),
+      editor: fullLexicalEditor(),
       label: 'Sadržaj članka',
       required: true,
     },

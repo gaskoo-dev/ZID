@@ -1,90 +1,97 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { staggerHero, fadeUp, fadeIn } from '@/lib/animations'
+import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import { staggerHero, fadeUp } from '@/lib/animations'
+import LexicalContent from '@/components/LexicalContent'
 
-const SLIDE_INTERVAL_MS = 5000
-const SLIDE_TRANSITION_DURATION = 1.4
-const PARALLAX_DURATION = 6
-const PROGRESS_BAR_DURATION = 5
-const CONTROLS_REVEAL_DELAY = 1.1
 const SCROLL_INDICATOR_DELAY = 1.4
 const SCROLL_BOUNCE_DURATION = 2
+const SLIDE_INTERVAL_MS = 5000
 
-const slides = [
+export type HeroSlide = {
+  src: string
+  alt: string
+}
+
+export type HeroContent = {
+  eyebrow?: string | null
+  heading?: string | null
+  accentHeading?: string | null
+  description?: SerializedEditorState | string | null
+  primaryCTA?: { label?: string | null; href?: string | null } | null
+  secondaryCTA?: { label?: string | null; href?: string | null } | null
+  slides?: HeroSlide[]
+  autoplay?: boolean | null
+  slideIntervalMs?: number | null
+}
+
+const DEFAULT_HERO_IMAGES: HeroSlide[] = [
   {
-    src: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2000&q=85',
-    alt: 'ZID Interijeri — elegantna spavaća soba',
+    src: '/media/SLIKA 1.jpg',
+    alt: 'Spavaća soba sa zidom od prirodnog kamena i drvenim stropnim gredama',
   },
   {
-    src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85',
-    alt: 'ZID Interijeri — moderni dnevni boravak',
+    src: '/media/SLIKA 2.jpeg',
+    alt: 'Interijer projekta studija ZID',
   },
   {
-    src: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=85',
-    alt: 'ZID Interijeri — luksuzni interijer',
+    src: '/media/SLIKA 3.jpeg',
+    alt: 'Interijer projekta studija ZID',
   },
 ]
 
-export default function HeroSection() {
-  const [current, setCurrent] = useState(0)
+export default function HeroSection({ content }: { content?: HeroContent }) {
+  const [currentImage, setCurrentImage] = useState(0)
+  const heroImages = content?.slides?.length ? content.slides : DEFAULT_HERO_IMAGES
+  const autoplay = content?.autoplay ?? true
+  const slideIntervalMs = content?.slideIntervalMs ?? SLIDE_INTERVAL_MS
+  const description = content?.description
 
   // Slow parallax — disabled for reduced motion users
   const prefersReduced = useReducedMotion()
   const { scrollY } = useScroll()
   const imageY = useTransform(scrollY, [0, 600], prefersReduced ? [0, 0] : [0, 60])
 
-  const next = useCallback(() => {
-    setCurrent(c => (c + 1) % slides.length)
-  }, [])
-
-  const prev = useCallback(() => {
-    setCurrent(c => (c - 1 + slides.length) % slides.length)
-  }, [])
-
   useEffect(() => {
-    const id = setInterval(next, SLIDE_INTERVAL_MS)
-    return () => clearInterval(id)
-  }, [next])
+    if (!autoplay || heroImages.length < 2) return
+
+    const interval = window.setInterval(() => {
+      setCurrentImage((current) => (current + 1) % heroImages.length)
+    }, slideIntervalMs)
+
+    return () => window.clearInterval(interval)
+  }, [autoplay, heroImages.length, slideIntervalMs])
 
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden">
+    <section className="relative min-h-screen min-h-[100dvh] flex flex-col overflow-hidden">
 
       {/* Parallax image container — slightly oversized top for downward shift buffer */}
       <motion.div
         className="absolute z-0 left-0 right-0"
         style={{ y: imageY, top: -64, bottom: 0 }}
       >
-        {/* Crossfade slides — blur-in / focus-in on enter */}
-        <AnimatePresence mode="sync">
+        <AnimatePresence initial={false} mode="sync">
           <motion.div
-            key={current}
+            key={heroImages[currentImage].src}
             className="absolute inset-0"
-            initial={{ opacity: 0, filter: 'blur(12px)' }}
-            animate={{ opacity: 1, filter: 'blur(0px)' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: SLIDE_TRANSITION_DURATION, ease: 'easeOut' }}
+            transition={{ duration: prefersReduced ? 0 : 0.8, ease: 'easeInOut' }}
           >
-            {/* Ken Burns — subtle zoom out while slide is visible */}
-            <motion.div
-              className="absolute inset-0"
-              initial={{ scale: 1.07 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: PARALLAX_DURATION, ease: 'easeOut' }}
-            >
-              <Image
-                src={slides[current].src}
-                alt={slides[current].alt}
-                fill
-                priority={current === 0}
-                className="object-cover"
-                sizes="100vw"
-                fetchPriority={current === 0 ? 'high' : undefined}
-              />
-            </motion.div>
+            <Image
+              src={heroImages[currentImage].src}
+              alt={heroImages[currentImage].alt}
+              fill
+              priority={currentImage === 0}
+              className="object-cover"
+              sizes="100vw"
+              fetchPriority={currentImage === 0 ? 'high' : undefined}
+            />
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -98,17 +105,6 @@ export default function HeroSection() {
           backgroundSize: '200px',
         }}
       />
-
-      {/* Slide progress bar */}
-      <div className="absolute bottom-0 left-0 right-0 z-10" style={{ height: 2, background: 'rgba(255,255,255,0.08)' }}>
-        <motion.div
-          key={current}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: PROGRESS_BAR_DURATION, ease: 'linear' }}
-          style={{ transformOrigin: 'left', height: '100%', background: 'rgba(205,185,175,0.6)' }}
-        />
-      </div>
 
       {/* Main content — staggered fade-up */}
       <div className="relative z-10 flex flex-col flex-1 container-zid" style={{ paddingTop: 80 }}>
@@ -133,172 +129,143 @@ export default function HeroSection() {
               }}
             >
               <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#CDB9AF', display: 'inline-block' }} />
-              Studio za dizajn interijera
+              {content?.eyebrow || 'Studio za dizajn interijera'}
             </span>
           </motion.div>
 
           {/* Heading */}
           <motion.h1
-            className="font-display text-white mb-6 text-balance"
+            className="mb-6 w-full max-w-[42rem] font-display text-balance text-white"
             style={{ fontSize: 'clamp(2.3rem, 7vw, 3.5rem)', lineHeight: 1.20, fontWeight: 400, letterSpacing: '-0.02em' }}
             variants={fadeUp}
           >
-            Interijeri koji stvaraju
-            <br />
-            osjećaj prostora koji{' '}
-            <br />
+            {content?.heading || 'Prostori oblikovani'}{' '}
             <em className="font-display" style={{ color: '#CDB9AF', fontStyle: 'italic' }}>
-              djeluje prirodno za život
+              {content?.accentHeading || 'za život'}
             </em>
           </motion.h1>
 
           {/* Subtext */}
-          <motion.p
-            className="font-sans font-light leading-relaxed mb-10 max-w-xl"
+          <motion.div
+            className="mb-10 w-full max-w-[41rem] font-sans font-light leading-relaxed"
             style={{ fontSize: 'clamp(1rem, 1.5vw, 1.125rem)', color: 'rgba(255,255,255,0.85)' }}
             variants={fadeUp}
           >
-            Pravi luksuz nije u količini detalja, već u osjećaju ravnoteže, svjetla i lakoće prostora.
-            Kroz Studio za dizajn interijera ZID stvaram prostore oblikovane načinom života, prirodnim materijalima i promišljenim detaljima — od prve ideje do realizacije.
-          </motion.p>
+            {description && typeof description !== 'string' ? (
+              <LexicalContent content={description} className="hero-richtext" />
+            ) : (
+              <p>
+                {description ||
+                  'Vjerujemo da dobar interijer nije samo lijep prostor, već prostor koji prirodno odgovara ljudima koji u njemu žive. U studiju ZID svaki projekt oblikujemo individualno, povezujući funkcionalnost, estetiku, prirodne materijale i pažljivo odabrane detalje u skladnu cjelinu.'}
+              </p>
+            )}
+          </motion.div>
 
           {/* CTAs */}
           <motion.div className="flex flex-wrap gap-4" variants={fadeUp}>
             <Link
-              href="/kontakt"
-              className="btn btn-lg"
+              href={content?.primaryCTA?.href || '/kontakt'}
+              className="btn btn-primary btn-lg"
               style={{
-                background: 'var(--cta)',
-                color: 'white',
                 borderRadius: '0.625rem',
                 fontWeight: 500,
                 fontSize: '0.9375rem',
                 letterSpacing: '0.01em',
-                boxShadow: '0 4px 20px rgba(96,74,65,0.35)',
               }}
             >
-              Kontaktiraj nas
+              {content?.primaryCTA?.label || 'Kontaktirajte nas'}
             </Link>
             <Link
-              href="/galerija"
+              href={content?.secondaryCTA?.href || '/projekti'}
               className="btn btn-lg btn-ghost-dark"
               style={{ borderRadius: '0.625rem', fontWeight: 400, fontSize: '0.9375rem' }}
             >
-              Pogledaj galeriju
+              {content?.secondaryCTA?.label || 'Pogledajte projekte'}
             </Link>
           </motion.div>
         </motion.div>
-
-        {/* Bottom row — stats + slider controls */}
-        <motion.div
-          className="pb-10 md:pb-14"
-          variants={fadeIn}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: CONTROLS_REVEAL_DELAY }}
-        >
-          <div
-            className="flex flex-wrap items-end justify-between gap-8"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '1.5rem' }}
-          >
-            {/* Stats */}
-            <div className="flex flex-wrap gap-8 md:gap-14">
-              {[
-                { num: '100+', label: 'Projekata' },
-                { num: '5★',   label: 'Prosječna ocjena' },
-                { num: '10+',  label: 'Godina iskustva' },
-              ].map(({ num, label }) => (
-                <div key={label}>
-                  <div className="font-display font-light text-white" style={{ fontSize: '1.75rem', letterSpacing: '-0.02em' }}>
-                    {num}
-                  </div>
-                  <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.05em' }}>
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Slider controls */}
-            <div className="flex items-center gap-5">
-
-              {/* Counter */}
-              <div className="flex flex-col items-end" style={{ lineHeight: 1 }}>
-                <span className="font-display" style={{ fontSize: '2rem', fontWeight: 400, letterSpacing: '-0.03em', color: 'rgba(255,255,255,0.9)' }}>
-                  0{current + 1}
-                </span>
-                <span className="font-sans" style={{ fontSize: '0.625rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.3)', marginTop: '0.2em' }}>
-                  / 0{slides.length}
-                </span>
-              </div>
-
-              {/* Divider */}
-              <div style={{ width: 1, height: 32, background: 'rgba(255,255,255,0.15)' }} />
-
-              {/* Arrows */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={prev}
-                  aria-label="Prethodna slika"
-                  className="group flex items-center justify-center transition-[color] duration-300"
-                  style={{ background: 'none', border: 'none', padding: '6px', cursor: 'pointer', color: 'rgba(255,255,255,0.35)' }}
-                >
-                  <svg
-                    width="18" height="10" viewBox="0 0 18 10" fill="none"
-                    className="transition-[color,transform] duration-300 group-hover:text-white group-hover:-translate-x-0.5"
-                  >
-                    <path d="M17 5H1M1 5L5.5 1M1 5L5.5 9" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-                <button
-                  onClick={next}
-                  aria-label="Sljedeća slika"
-                  className="group flex items-center justify-center transition-[color] duration-300"
-                  style={{ background: 'none', border: 'none', padding: '6px', cursor: 'pointer', color: 'rgba(255,255,255,0.35)' }}
-                >
-                  <svg
-                    width="18" height="10" viewBox="0 0 18 10" fill="none"
-                    className="transition-[color,transform] duration-300 group-hover:text-white group-hover:translate-x-0.5"
-                  >
-                    <path d="M1 5H17M17 5L12.5 1M17 5L12.5 9" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-              </div>
-
-            </div>
-          </div>
-        </motion.div>
       </div>
+
+      {/* Carousel counter and controls */}
+      <motion.div
+        className="absolute bottom-8 right-6 md:bottom-10 md:right-28 lg:right-36 z-20 flex items-center gap-5"
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.1 }}
+      >
+        <div className="flex flex-col items-end" style={{ lineHeight: 1 }} aria-live="polite">
+          <span className="font-display" style={{ fontSize: '2rem', fontWeight: 400, letterSpacing: '-0.03em', color: 'rgba(255,255,255,0.9)' }}>
+            0{currentImage + 1}
+          </span>
+          <span className="font-sans" style={{ fontSize: '0.625rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.3)', marginTop: '0.2em' }}>
+            / 0{heroImages.length}
+          </span>
+        </div>
+
+        <div aria-hidden="true" style={{ width: 1, height: 32, background: 'rgba(255,255,255,0.15)' }} />
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCurrentImage((current) => (current - 1 + heroImages.length) % heroImages.length)}
+            aria-label="Prethodna slika"
+            className="group flex items-center justify-center text-white/35 transition-colors duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            style={{ background: 'none', border: 'none', padding: 6, cursor: 'pointer' }}
+          >
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-0.5">
+              <path d="M17 5H1M1 5L5.5 1M1 5L5.5 9" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentImage((current) => (current + 1) % heroImages.length)}
+            aria-label="Sljedeća slika"
+            className="group flex items-center justify-center text-white/35 transition-colors duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            style={{ background: 'none', border: 'none', padding: 6, cursor: 'pointer' }}
+          >
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">
+              <path d="M1 5H17M17 5L12.5 1M17 5L12.5 9" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.a
         href="#sadrzaj"
-        className="hidden md:flex absolute bottom-10 right-10 z-10 flex-col items-center gap-3 group"
+        className="hidden md:block absolute bottom-8 left-1/2 z-20 group"
+        style={{ x: '-50%' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: SCROLL_INDICATOR_DELAY }}
-        aria-label="Scroll down"
+        aria-label="Pomaknite se prema sadržaju"
       >
-        <span
-          className="font-sans font-light group-hover:text-white/80 transition-colors flex flex-col items-center"
-          style={{
-            fontSize: '0.625rem',
-            letterSpacing: '0.22em',
-            color: 'rgba(255,255,255,0.4)',
-            gap: '0.18em',
-          }}
-        >
-          {'SCROLL'.split('').map((char, i) => (
-            <span key={i}>{char}</span>
-          ))}
-        </span>
-
         <motion.div
-          animate={{ scaleY: [1, 0.6, 1] }}
+          className="flex flex-col items-center gap-3"
+          animate={prefersReduced ? undefined : { y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: SCROLL_BOUNCE_DURATION, ease: 'easeInOut' }}
-          style={{ transformOrigin: 'top' }}
         >
-          <div style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.25)' }} />
+          <span
+            className="font-sans font-light group-hover:text-white/80 transition-colors flex flex-col items-center"
+            style={{
+              fontSize: '0.625rem',
+              letterSpacing: '0.22em',
+              color: 'rgba(255,255,255,0.4)',
+              gap: '0.18em',
+            }}
+          >
+            {'SCROLL'.split('').map((char, i) => (
+              <span key={i}>{char}</span>
+            ))}
+          </span>
+
+          <motion.div
+            animate={prefersReduced ? undefined : { scaleY: [1, 0.6, 1] }}
+            transition={{ repeat: Infinity, duration: SCROLL_BOUNCE_DURATION, ease: 'easeInOut' }}
+            style={{ transformOrigin: 'top' }}
+          >
+            <div style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.25)' }} />
+          </motion.div>
         </motion.div>
       </motion.a>
 

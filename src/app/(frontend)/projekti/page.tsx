@@ -3,6 +3,8 @@ import ProjectsList from '@/components/ProjectsList'
 import type { ProjectCard } from '@/components/ProjectsList'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
 export const revalidate = 60
 
@@ -38,6 +40,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ProjektiPage() {
   const payload = await getPayloadClient()
+
+  const { docs: pageDocs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'projekti' } },
+    depth: 1,
+    limit: 1,
+  })
 
   // Fetch categories
   const { docs: categoriesDocs } = await payload.find({
@@ -78,5 +87,14 @@ export default async function ProjektiPage() {
     .filter((cat) => usedCategoryTitles.has(cat.title))
     .map((cat) => cat.title)]
 
-  return <ProjectsList projects={projectCards} categories={filteredCategories} />
+  const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+
+  return (
+    <>
+      {hero && <SubpageHeroSection content={hero} />}
+      <ProjectsList projects={projectCards} categories={filteredCategories} />
+      <SubpageCTASection content={cta} />
+    </>
+  )
 }

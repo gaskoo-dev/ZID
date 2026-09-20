@@ -336,7 +336,135 @@ export interface Page {
   id: number;
   title: string;
   slug: string;
-  content?: {
+  /**
+   * Sadržaj stranice složen od dostupnih blokova.
+   */
+  layout?:
+    | (
+        | HeroUIHomeBlock
+        | ServicesHomeBlock
+        | ApproachHomeBlock
+        | QuoteHomeBlock
+        | ProjectsHomeBlock
+        | TestimonialsHomeBlock
+        | FaqHomeBlock
+        | CtaHomeBlock
+        | SubpageHeroBlock
+        | AboutZoranaBlock
+        | AboutApproachBlock
+        | SubpageCtaBlock
+        | ServicesPageContentBlock
+        | ContactInfoBlock
+      )[]
+    | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroUIHomeBlock".
+ */
+export interface HeroUIHomeBlock {
+  eyebrow: string;
+  heading: string;
+  /**
+   * Prikazuje se u akcentnoj boji i kurzivu.
+   */
+  accentHeading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  primaryCTA: {
+    label: string;
+    href: string;
+  };
+  secondaryCTA: {
+    label: string;
+    href: string;
+  };
+  /**
+   * Ako nisu dodane slike, koriste se postojeće slike 1, 2 i 3.
+   */
+  slides?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  autoplay?: boolean | null;
+  slideIntervalSeconds?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'heroUIHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesHomeBlock".
+ */
+export interface ServicesHomeBlock {
+  eyebrow: string;
+  heading: string;
+  accentHeading: string;
+  introDescription: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  services: {
+    title: string;
+    icon: 'layers' | 'lightbulb' | 'package';
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    /**
+     * Npr. Tlocrisi · Vizualizacije · Koncepti
+     */
+    detail: string;
+    id?: string | null;
+  }[];
+  bottomNote?: {
     root: {
       type: string;
       children: {
@@ -351,16 +479,577 @@ export interface Page {
     };
     [k: string]: unknown;
   } | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ApproachHomeBlock".
+ */
+export interface ApproachHomeBlock {
+  image: number | Media;
+  eyebrow: string;
+  heading: string;
+  accentHeading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
   };
-  updatedAt: string;
-  createdAt: string;
+  values: {
+    label: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'approachHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteHomeBlock".
+ */
+export interface QuoteHomeBlock {
+  quoteContent: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  quote?: string | null;
+  author: string;
+  role: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'quoteHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectsHomeBlock".
+ */
+export interface ProjectsHomeBlock {
+  eyebrow: string;
+  heading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Odaberite koliko će se istaknutih projekata prikazati na naslovnoj stranici (1–12).
+   */
+  projectLimit: number;
+  cta: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projectsHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsHomeBlock".
+ */
+export interface TestimonialsHomeBlock {
+  eyebrow: string;
+  heading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  testimonials: {
+    name: string;
+    location: string;
+    rating: number;
+    quote: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  autoplaySeconds: number;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonialsHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqHomeBlock".
+ */
+export interface FaqHomeBlock {
+  eyebrow: string;
+  heading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  items: {
+    question: string;
+    answer: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faqHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaHomeBlock".
+ */
+export interface CtaHomeBlock {
+  backgroundImage: number | Media;
+  heading: string;
+  /**
+   * Prikazuje se u kurzivu i akcentnoj boji.
+   */
+  accentHeading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  primaryCTA: {
+    label: string;
+    href: string;
+  };
+  secondaryCTA: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaHome';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SubpageHeroBlock".
+ */
+export interface SubpageHeroBlock {
+  eyebrow: string;
+  heading: string;
+  /**
+   * Prikazuje se u akcentnoj boji i kurzivu.
+   */
+  accentHeading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'subpageHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutZoranaBlock".
+ */
+export interface AboutZoranaBlock {
+  image: number | Media;
+  eyebrow: string;
+  heading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutZorana';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutApproachBlock".
+ */
+export interface AboutApproachBlock {
+  eyebrow: string;
+  heading: string;
+  subtitle: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  introEyebrow: string;
+  introHeading: string;
+  introDescription: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  introImage: number | Media;
+  philosophy: {
+    image: number | Media;
+    eyebrow: string;
+    heading: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
+  process: {
+    image: number | Media;
+    eyebrow: string;
+    heading: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutApproach';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SubpageCtaBlock".
+ */
+export interface SubpageCtaBlock {
+  headingBefore: string;
+  accentHeading: string;
+  headingAfter: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  cta: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'subpageCta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesPageContentBlock".
+ */
+export interface ServicesPageContentBlock {
+  introImage: number | Media;
+  introHeading: string;
+  introDescription: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  approach: {
+    image?: (number | null) | Media;
+    eyebrow: string;
+    heading: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
+  services: {
+    number: string;
+    title: string;
+    subtitle: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    includesHeading?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    includesTitle: string;
+    includesContent?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    includes: {
+      item: string;
+      id?: string | null;
+    }[];
+    result: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  process: {
+    image: number | Media;
+    eyebrow: string;
+    heading: string;
+    steps: {
+      image?: (number | null) | Media;
+      number: string;
+      title: string;
+      description: string;
+      id?: string | null;
+    }[];
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'servicesPageContent';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactInfoBlock".
+ */
+export interface ContactInfoBlock {
+  eyebrow: string;
+  heading: string;
+  accentHeading: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  cards: {
+    icon: 'send' | 'mail' | 'phone' | 'instagram' | 'facebook';
+    label: string;
+    value: string;
+    href?: string | null;
+    appearance: 'light' | 'dark';
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactInfo';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -825,7 +1514,24 @@ export interface CategoriesSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
-  content?: T;
+  layout?:
+    | T
+    | {
+        heroUIHome?: T | HeroUIHomeBlockSelect<T>;
+        servicesHome?: T | ServicesHomeBlockSelect<T>;
+        approachHome?: T | ApproachHomeBlockSelect<T>;
+        quoteHome?: T | QuoteHomeBlockSelect<T>;
+        projectsHome?: T | ProjectsHomeBlockSelect<T>;
+        testimonialsHome?: T | TestimonialsHomeBlockSelect<T>;
+        faqHome?: T | FaqHomeBlockSelect<T>;
+        ctaHome?: T | CtaHomeBlockSelect<T>;
+        subpageHero?: T | SubpageHeroBlockSelect<T>;
+        aboutZorana?: T | AboutZoranaBlockSelect<T>;
+        aboutApproach?: T | AboutApproachBlockSelect<T>;
+        subpageCta?: T | SubpageCtaBlockSelect<T>;
+        servicesPageContent?: T | ServicesPageContentBlockSelect<T>;
+        contactInfo?: T | ContactInfoBlockSelect<T>;
+      };
   meta?:
     | T
     | {
@@ -835,6 +1541,333 @@ export interface PagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroUIHomeBlock_select".
+ */
+export interface HeroUIHomeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentHeading?: T;
+  description?: T;
+  primaryCTA?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCTA?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  slides?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  autoplay?: T;
+  slideIntervalSeconds?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesHomeBlock_select".
+ */
+export interface ServicesHomeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentHeading?: T;
+  introDescription?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        icon?: T;
+        description?: T;
+        detail?: T;
+        id?: T;
+      };
+  bottomNote?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ApproachHomeBlock_select".
+ */
+export interface ApproachHomeBlockSelect<T extends boolean = true> {
+  image?: T;
+  eyebrow?: T;
+  heading?: T;
+  accentHeading?: T;
+  description?: T;
+  values?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "QuoteHomeBlock_select".
+ */
+export interface QuoteHomeBlockSelect<T extends boolean = true> {
+  quoteContent?: T;
+  quote?: T;
+  author?: T;
+  role?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectsHomeBlock_select".
+ */
+export interface ProjectsHomeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  projectLimit?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsHomeBlock_select".
+ */
+export interface TestimonialsHomeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  testimonials?:
+    | T
+    | {
+        name?: T;
+        location?: T;
+        rating?: T;
+        quote?: T;
+        id?: T;
+      };
+  autoplaySeconds?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqHomeBlock_select".
+ */
+export interface FaqHomeBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CtaHomeBlock_select".
+ */
+export interface CtaHomeBlockSelect<T extends boolean = true> {
+  backgroundImage?: T;
+  heading?: T;
+  accentHeading?: T;
+  description?: T;
+  primaryCTA?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCTA?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SubpageHeroBlock_select".
+ */
+export interface SubpageHeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentHeading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutZoranaBlock_select".
+ */
+export interface AboutZoranaBlockSelect<T extends boolean = true> {
+  image?: T;
+  eyebrow?: T;
+  heading?: T;
+  description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutApproachBlock_select".
+ */
+export interface AboutApproachBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  subtitle?: T;
+  introEyebrow?: T;
+  introHeading?: T;
+  introDescription?: T;
+  introImage?: T;
+  philosophy?:
+    | T
+    | {
+        image?: T;
+        eyebrow?: T;
+        heading?: T;
+        description?: T;
+      };
+  process?:
+    | T
+    | {
+        image?: T;
+        eyebrow?: T;
+        heading?: T;
+        description?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SubpageCtaBlock_select".
+ */
+export interface SubpageCtaBlockSelect<T extends boolean = true> {
+  headingBefore?: T;
+  accentHeading?: T;
+  headingAfter?: T;
+  description?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesPageContentBlock_select".
+ */
+export interface ServicesPageContentBlockSelect<T extends boolean = true> {
+  introImage?: T;
+  introHeading?: T;
+  introDescription?: T;
+  approach?:
+    | T
+    | {
+        image?: T;
+        eyebrow?: T;
+        heading?: T;
+        description?: T;
+      };
+  services?:
+    | T
+    | {
+        number?: T;
+        title?: T;
+        subtitle?: T;
+        description?: T;
+        includesHeading?: T;
+        includesTitle?: T;
+        includesContent?: T;
+        includes?:
+          | T
+          | {
+              item?: T;
+              id?: T;
+            };
+        result?: T;
+        id?: T;
+      };
+  process?:
+    | T
+    | {
+        image?: T;
+        eyebrow?: T;
+        heading?: T;
+        steps?:
+          | T
+          | {
+              image?: T;
+              number?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactInfoBlock_select".
+ */
+export interface ContactInfoBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  accentHeading?: T;
+  description?: T;
+  cards?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        value?: T;
+        href?: T;
+        appearance?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1061,8 +2094,25 @@ export interface Header {
  */
 export interface Footer {
   id: number;
-  address: string;
-  email: string;
+  logo?: (number | null) | Media;
+  logoAlt: string;
+  logoHref: string;
+  brandDescription?: string | null;
+  brandDescriptionContent: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   socialLinks?:
     | {
         platform: 'Instagram' | 'Facebook' | 'LinkedIn' | 'Ostalo';
@@ -1070,13 +2120,30 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
-  navLinks?:
-    | {
-        label: string;
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
+  contactHeading: string;
+  address: string;
+  email: string;
+  navigationHeading: string;
+  navLinks: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  ctaHeading: string;
+  ctaTitle: string;
+  ctaAccentTitle: string;
+  ctaButton: {
+    label: string;
+    href: string;
+  };
+  /**
+   * Oznaka {year} automatski se zamjenjuje tekućom godinom.
+   */
+  copyrightText: string;
+  privacyLink: {
+    label: string;
+    href: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1159,8 +2226,11 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  address?: T;
-  email?: T;
+  logo?: T;
+  logoAlt?: T;
+  logoHref?: T;
+  brandDescription?: T;
+  brandDescriptionContent?: T;
   socialLinks?:
     | T
     | {
@@ -1168,12 +2238,32 @@ export interface FooterSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  contactHeading?: T;
+  address?: T;
+  email?: T;
+  navigationHeading?: T;
   navLinks?:
     | T
     | {
         label?: T;
         href?: T;
         id?: T;
+      };
+  ctaHeading?: T;
+  ctaTitle?: T;
+  ctaAccentTitle?: T;
+  ctaButton?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  copyrightText?: T;
+  privacyLink?:
+    | T
+    | {
+        label?: T;
+        href?: T;
       };
   updatedAt?: T;
   createdAt?: T;

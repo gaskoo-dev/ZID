@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import HeroSection from '@/components/HeroSection'
 import ServicesSection from '@/components/ServicesSection'
 import PhilosophySection from '@/components/PhilosophySection'
+import QuoteSection from '@/components/QuoteSection'
 import ProjectsSection from '@/components/ProjectsSection'
 import TestimonialsSection from '@/components/TestimonialsSection'
 import FAQSection from '@/components/FAQSection'
@@ -16,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'pages',
-    where: { slug: { equals: 'home' } },
+    where: { slug: { in: ['home', 'naslovna'] } },
+    limit: 1,
   })
 
   const page = docs[0]
@@ -47,12 +49,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
-  const { docs: featuredDocs } = await payload.find({
-    collection: 'projects',
-    where: { featured: { equals: true } },
-    sort: 'order',
-    limit: 6,
-  })
+  const [{ docs: featuredDocs }, { docs: homePages }] = await Promise.all([
+    payload.find({
+      collection: 'projects',
+      where: { featured: { equals: true } },
+      sort: 'order',
+      limit: 12,
+    }),
+    payload.find({
+      collection: 'pages',
+      where: { slug: { in: ['home', 'naslovna'] } },
+      depth: 1,
+      limit: 1,
+    }),
+  ])
 
   const featuredProjects = featuredDocs.map((p) => ({
     title: p.title,
@@ -62,15 +72,69 @@ export default async function HomePage() {
     img: getMediaUrl(p.img) || '/placeholder.jpg',
   }))
 
+  // Each homepage section is independently ordered and edited in Payload.
+  const heroBlock = homePages[0]?.layout?.find((block) => block.blockType === 'heroUIHome')
+  const servicesBlock = homePages[0]?.layout?.find((block) => block.blockType === 'servicesHome')
+  const approachBlock = homePages[0]?.layout?.find((block) => block.blockType === 'approachHome')
+  const quoteBlock = homePages[0]?.layout?.find((block) => block.blockType === 'quoteHome')
+  const projectsBlock = homePages[0]?.layout?.find((block) => block.blockType === 'projectsHome')
+  const testimonialsBlock = homePages[0]?.layout?.find((block) => block.blockType === 'testimonialsHome')
+  const faqBlock = homePages[0]?.layout?.find((block) => block.blockType === 'faqHome')
+  const ctaBlock = homePages[0]?.layout?.find((block) => block.blockType === 'ctaHome')
+  const projectLimit = Math.min(12, Math.max(1, projectsBlock?.projectLimit ?? 3))
+  const visibleProjects = featuredProjects.slice(0, projectLimit)
+  const heroSlides = heroBlock?.slides?.flatMap((slide) => {
+    const src = getMediaUrl(slide.image)
+    if (!src) return []
+
+    return [{
+      src,
+      alt: typeof slide.image === 'object' && slide.image?.alt
+        ? slide.image.alt
+        : 'Interijer projekta studija ZID',
+    }]
+  })
+
+  const heroContent = heroBlock
+    ? {
+        eyebrow: heroBlock.eyebrow,
+        heading: heroBlock.heading,
+        accentHeading: heroBlock.accentHeading,
+        description: heroBlock.description,
+        primaryCTA: heroBlock.primaryCTA,
+        secondaryCTA: heroBlock.secondaryCTA,
+        slides: heroSlides,
+        autoplay: heroBlock.autoplay,
+        slideIntervalMs: Math.max(1000, (heroBlock.slideIntervalSeconds ?? 5) * 1000),
+      }
+    : undefined
+
   return (
     <>
-      <HeroSection />
-      <ServicesSection />
-      <PhilosophySection />
-      <ProjectsSection projects={featuredProjects} />
-      <TestimonialsSection />
-      <FAQSection />
-      <CTASection />
+      <HeroSection content={heroContent} />
+      <ServicesSection content={servicesBlock} />
+      <PhilosophySection
+        content={approachBlock}
+        imageUrl={approachBlock ? getMediaUrl(approachBlock.image) : undefined}
+        imageAlt={
+          typeof approachBlock?.image === 'object' && approachBlock.image?.alt
+            ? approachBlock.image.alt
+            : undefined
+        }
+      />
+      <QuoteSection content={quoteBlock} />
+      <ProjectsSection projects={visibleProjects} content={projectsBlock} />
+      <TestimonialsSection content={testimonialsBlock} />
+      <FAQSection content={faqBlock} />
+      <CTASection
+        content={ctaBlock}
+        imageUrl={ctaBlock ? getMediaUrl(ctaBlock.backgroundImage) : undefined}
+        imageAlt={
+          typeof ctaBlock?.backgroundImage === 'object' && ctaBlock.backgroundImage?.alt
+            ? ctaBlock.backgroundImage.alt
+            : undefined
+        }
+      />
     </>
   )
 }

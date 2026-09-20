@@ -5,7 +5,6 @@ import { motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ease } from '@/lib/animations'
-import { badgeStyle, badgeDotStyle } from '@/lib/styleConstants'
 
 export type PostCard = {
   slug: string
@@ -30,61 +29,6 @@ export default function BlogList({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-36 pb-20 md:pt-48 md:pb-24" style={{ background: 'var(--bg-dark)' }}>
-        <div className="container-zid">
-          <div className="max-w-2xl">
-            <motion.div
-              className="mb-6"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-            >
-              <span
-                className="inline-flex items-center gap-2 font-sans"
-                style={badgeStyle}
-              >
-                <span style={badgeDotStyle} />
-                Savjeti & inspiracija
-              </span>
-            </motion.div>
-
-            <motion.h1
-              className="font-display font-light text-white mb-6"
-              style={{ fontSize: 'clamp(2.75rem, 6vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.025em' }}
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, ease, delay: 0.1 }}
-            >
-              Naš{' '}
-              <em style={{ color: 'var(--brand-light)', fontStyle: 'italic' }}>blog</em>
-            </motion.h1>
-
-            <motion.p
-              className="font-sans font-light"
-              style={{ fontSize: '1.0625rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.75 }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              Ideje, trendovi i savjeti iz svijeta dizajna interijera.
-            </motion.p>
-          </div>
-        </div>
-
-        <div
-          className="absolute bottom-0 right-0 hidden md:flex items-end gap-1 px-12 pb-8"
-          style={{ color: 'rgba(255,255,255,0.08)' }}
-        >
-          <span className="font-display" style={{ fontSize: '6rem', fontWeight: 400, lineHeight: 1, letterSpacing: '-0.04em' }}>
-            {String(filtered.length).padStart(2, '0')}
-          </span>
-          <span className="font-sans pb-4" style={{ fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-
-          </span>
-        </div>
-      </section>
-
       {/* Filter */}
       <div style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)', zIndex: 30 }}>
         <div className="container-zid py-4">
@@ -256,22 +200,6 @@ export default function BlogList({
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-sm" style={{ background: 'var(--bg-alt)' }}>
-        <div className="container-zid flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <h2 className="font-display font-light" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', letterSpacing: '-0.02em', color: 'var(--text)' }}>
-              Inspirirali smo vas?
-            </h2>
-            <p className="font-sans font-light mt-2" style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-              Pretvorimo ideje u stvarnost.
-            </p>
-          </div>
-          <Link href="/kontakt" className="btn btn-primary btn-lg flex-shrink-0" style={{ borderRadius: '0.625rem' }}>
-            Kontaktiraj nas
-          </Link>
-        </div>
-      </section>
     </>
   )
 }

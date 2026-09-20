@@ -3,6 +3,8 @@ import { getPayloadClient, getMediaUrl } from '../../../lib/payload'
 import GalerijaClient from './GalerijaClient'
 import type { Photo } from './GalerijaClient'
 import { SITE_URL } from '@/lib/constants'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
 export const revalidate = 60
 
@@ -35,6 +37,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GalerijaPage() {
   const payload = await getPayloadClient()
 
+  const { docs: pageDocs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'galerija' } },
+    depth: 1,
+    limit: 1,
+  })
+
   // Fetch categories
   const { docs: categoriesDocs } = await payload.find({
     collection: 'categories',
@@ -65,5 +74,14 @@ export default async function GalerijaPage() {
     .filter((cat) => usedCategoryTitles.has(cat.title))
     .map((cat) => cat.title)]
 
-  return <GalerijaClient photos={photos} categories={filteredCategories} />
+  const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+
+  return (
+    <>
+      {hero && <SubpageHeroSection content={hero} />}
+      <GalerijaClient photos={photos} categories={filteredCategories} />
+      <SubpageCTASection content={cta} />
+    </>
+  )
 }

@@ -3,8 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { Instagram, Facebook, Send, CheckCircle, Mail, Phone } from 'lucide-react'
-import type { Form } from '../../payload-types'
-import { badgeStyle, badgeDotStyle } from '../lib/styleConstants'
+import type { ContactInfoBlock, Form } from '../../payload-types'
+import LexicalContent from '@/components/LexicalContent'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -135,7 +135,7 @@ function renderField(
   )
 }
 
-export default function ContactClient({ form, confirmationMessage, phoneNumber = '+385 21 000 000', email = 'info@zidinterijeri.hr' }: { form: Form | null; confirmationMessage?: React.ReactNode; phoneNumber?: string; email?: string }) {
+export default function ContactClient({ form, confirmationMessage, contactInfo }: { form: Form | null; confirmationMessage?: React.ReactNode; contactInfo?: ContactInfoBlock }) {
   const [values, setValues] = useState<Record<string, string>>({})
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -193,49 +193,6 @@ export default function ContactClient({ form, confirmationMessage, phoneNumber =
 
   return (
     <>
-      {/* Hero */}
-      <section
-        className="relative pt-36 pb-16 md:pt-44 md:pb-20"
-        style={{ background: 'var(--bg-dark)' }}
-      >
-        <div className="container-zid">
-          <div className="max-w-2xl">
-            <motion.div
-              className="mb-6"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease }}
-            >
-              <span
-                className="inline-flex items-center gap-2 font-sans"
-                style={badgeStyle}
-              >
-                <span style={badgeDotStyle} />
-                Besplatne konzultacije
-              </span>
-            </motion.div>
-            <motion.h1
-              className="font-display font-light text-white mb-6"
-              style={{ fontSize: 'clamp(2.75rem, 6vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.025em' }}
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, ease, delay: 0.1 }}
-            >
-              <em style={{ color: 'var(--brand-light)' }}>Kontakt</em>
-            </motion.h1>
-            <motion.p
-              className="font-sans font-light"
-              style={{ fontSize: '1.0625rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              Pošaljite nam upit u vezi usluge koja vas zanima — potrudit ćemo se odgovoriti u što kraćem roku.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
       {/* Main content */}
       <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-zid">
@@ -243,141 +200,78 @@ export default function ContactClient({ form, confirmationMessage, phoneNumber =
 
             {/* Left: info */}
             <div className="lg:col-span-4">
-              <motion.div
+              {contactInfo && <motion.div
                 initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, ease }}
               >
-                <div className="section-badge mb-6">Studio ZID</div>
+                <div className="section-badge mb-6">{contactInfo.eyebrow}</div>
                 <h2 className="heading-lg mb-4">
-                  Razgovarajmo o <em>vašem prostoru</em>
+                  {contactInfo.heading} <em>{contactInfo.accentHeading}</em>
                 </h2>
-                <p className="body-md mb-8 text-justify" style={{ lineHeight: 1.8 }}>
-                  Javite nam se i zajedno ćemo pronaći optimalno rješenje za vaš dom.
-                  Početne konzultacije su besplatne — bez obaveza.
-                </p>
+                <LexicalContent content={contactInfo.description} className="contact-info-description body-md mb-8" />
 
-                {/* Info cards */}
                 <div className="flex flex-col gap-4">
-                  {/* 1 — light */}
-                  <div
-                    className="flex items-start gap-4 p-4 rounded-xl"
-                    style={{ background: 'var(--bg-alt)', border: '1px solid var(--border)' }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'rgba(105,82,72,0.09)', color: 'var(--brand-dark)' }}
-                    >
-                      <Send size={16} />
-                    </div>
-                    <div>
-                      <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: 'var(--text)' }}>
-                        Pošaljite upit
-                      </div>
-                      <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                        Odgovaramo unutar 24 sata
-                      </div>
-                    </div>
-                  </div>
+                  {contactInfo.cards.map((card) => {
+                    const icons = { send: Send, mail: Mail, phone: Phone, instagram: Instagram, facebook: Facebook }
+                    const Icon = icons[card.icon]
+                    const isDark = card.appearance === 'dark'
+                    const isExternal = card.href?.startsWith('http')
+                    const cardContent = (
+                      <>
+                        <div
+                          className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                          style={{
+                            background: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(105,82,72,0.09)',
+                            color: isDark ? 'white' : 'var(--brand-dark)',
+                          }}
+                        >
+                          <Icon size={16} />
+                        </div>
+                        <div>
+                          <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: isDark ? 'white' : 'var(--text)' }}>
+                            {card.label}
+                          </div>
+                          <div className="font-sans" style={{ fontSize: '0.8125rem', color: isDark ? 'rgba(255,255,255,0.65)' : 'var(--text-muted)' }}>
+                            {card.value}
+                          </div>
+                        </div>
+                      </>
+                    )
+                    const cardStyle = {
+                      background: isDark ? 'var(--cta)' : 'var(--bg-alt)',
+                      border: isDark ? '1px solid transparent' : '1px solid var(--border)',
+                      boxShadow: isDark ? '0 1px 2px rgba(0,0,0,0.08)' : 'none',
+                    }
 
-                  {/* 2 — cta */}
-                  <a
-                    href={`mailto:${email}`}
-                    className="flex items-start gap-4 p-4 rounded-xl transition-all"
-                    style={{ background: 'var(--cta)', border: '1px solid transparent', boxShadow: '0 1px 2px rgba(0,0,0,0.08)' }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'rgba(255,255,255,0.12)', color: 'white' }}
-                    >
-                      <Mail size={16} />
-                    </div>
-                    <div>
-                      <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: 'white' }}>
-                        Email
+                    return card.href ? (
+                      <a
+                        key={card.id || `${card.label}-${card.value}`}
+                        href={card.href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        className="flex items-start gap-4 p-4 rounded-xl transition-all"
+                        style={cardStyle}
+                      >
+                        {cardContent}
+                      </a>
+                    ) : (
+                      <div
+                        key={card.id || `${card.label}-${card.value}`}
+                        className="flex items-start gap-4 p-4 rounded-xl"
+                        style={cardStyle}
+                      >
+                        {cardContent}
                       </div>
-                      <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.65)' }}>
-                        {email}
-                      </div>
-                    </div>
-                  </a>
-
-                  {/* 3 — light */}
-                  <a
-                    href={`tel:${phoneNumber.replace(/[^\d+]/g, '')}`}
-                    className="flex items-start gap-4 p-4 rounded-xl transition-colors"
-                    style={{ background: 'var(--bg-alt)', border: '1px solid var(--border)' }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'rgba(105,82,72,0.09)', color: 'var(--brand-dark)' }}
-                    >
-                      <Phone size={16} />
-                    </div>
-                    <div>
-                      <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: 'var(--text)' }}>
-                        Telefon
-                      </div>
-                      <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                        {phoneNumber}
-                      </div>
-                    </div>
-                  </a>
-
-                  {/* 4 — cta */}
-                  <a
-                    href="https://www.instagram.com/zidinterijeri/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-4 p-4 rounded-xl transition-all"
-                    style={{ background: 'var(--cta)', border: '1px solid transparent', boxShadow: '0 1px 2px rgba(0,0,0,0.08)' }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'rgba(255,255,255,0.12)', color: 'white' }}
-                    >
-                      <Instagram size={16} />
-                    </div>
-                    <div>
-                      <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: 'white' }}>
-                        Instagram
-                      </div>
-                      <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.65)' }}>
-                        @zidinterijeri
-                      </div>
-                    </div>
-                  </a>
-
-                  {/* 5 — light */}
-                  <a
-                    href="https://web.facebook.com/profile.php?id=61570621446222"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-4 p-4 rounded-xl transition-colors"
-                    style={{ background: 'var(--bg-alt)', border: '1px solid var(--border)' }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: 'rgba(105,82,72,0.09)', color: 'var(--brand-dark)' }}
-                    >
-                      <Facebook size={16} />
-                    </div>
-                    <div>
-                      <div className="font-sans font-medium mb-0.5" style={{ fontSize: '0.9375rem', color: 'var(--text)' }}>
-                        Facebook
-                      </div>
-                      <div className="font-sans" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                        ZID Interijeri
-                      </div>
-                    </div>
-                  </a>
+                    )
+                  })}
                 </div>
-              </motion.div>
+              </motion.div>}
             </div>
 
             {/* Right: form */}
-            <div className="lg:col-span-8">
+            <div id="kontakt-form" className="lg:col-span-8 scroll-mt-28">
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}

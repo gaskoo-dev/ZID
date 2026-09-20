@@ -35,6 +35,33 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function AboutPage() {
-  return <AboutClient />
+export default async function AboutPage() {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'o-nama' } },
+    depth: 1,
+    limit: 1,
+  })
+  const hero = docs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const zorana = docs[0]?.layout?.find((block) => block.blockType === 'aboutZorana')
+  const approach = docs[0]?.layout?.find((block) => block.blockType === 'aboutApproach')
+  const cta = docs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+
+  return (
+    <AboutClient
+      hero={hero}
+      zorana={zorana}
+      zoranaImageUrl={zorana ? getMediaUrl(zorana.image) : undefined}
+      zoranaImageAlt={typeof zorana?.image === 'object' ? zorana.image.alt : undefined}
+      approach={approach}
+      approachIntroImageUrl={approach ? getMediaUrl(approach.introImage) : undefined}
+      approachIntroImageAlt={typeof approach?.introImage === 'object' ? approach.introImage.alt : undefined}
+      philosophyImageUrl={approach ? getMediaUrl(approach.philosophy.image) : undefined}
+      philosophyImageAlt={typeof approach?.philosophy.image === 'object' ? approach.philosophy.image.alt : undefined}
+      processImageUrl={approach ? getMediaUrl(approach.process.image) : undefined}
+      processImageAlt={typeof approach?.process.image === 'object' ? approach.process.image.alt : undefined}
+      cta={cta}
+    />
+  )
 }

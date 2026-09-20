@@ -3,6 +3,8 @@ import { getPayloadClient, getMediaUrl } from '@/lib/payload'
 import type { Metadata } from 'next'
 import type { Faq } from '../../../../payload-types'
 import { SITE_URL } from '@/lib/constants'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
 export const revalidate = 3600
 
@@ -68,6 +70,13 @@ const fallbackGroups: NonNullable<Faq['faqGroups']> = [
 export default async function FAQPage() {
   const payload = await getPayloadClient()
 
+  const { docs: pageDocs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'faq' } },
+    depth: 1,
+    limit: 1,
+  })
+
   let faqGroups: NonNullable<Faq['faqGroups']> = []
 
   try {
@@ -83,5 +92,14 @@ export default async function FAQPage() {
     faqGroups = fallbackGroups
   }
 
-  return <FAQClient faqGroups={faqGroups} />
+  const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+
+  return (
+    <>
+      {hero && <SubpageHeroSection content={hero} />}
+      <FAQClient faqGroups={faqGroups} />
+      <SubpageCTASection content={cta} />
+    </>
+  )
 }

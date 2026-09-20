@@ -2,33 +2,46 @@
 
 import { motion } from 'motion/react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { GraduationCap, Heart, Sparkles } from 'lucide-react'
 import { ease } from '@/lib/animations'
+import type { AboutApproachBlock, AboutZoranaBlock, SubpageCtaBlock, SubpageHeroBlock } from '../../payload-types'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import AboutZoranaSection from '@/components/AboutZoranaSection'
+import AboutApproachSection from '@/components/AboutApproachSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
-const values = [
-  {
-    icon: Sparkles,
-    title: 'Čiste linije i sklad',
-    desc: 'Kroz čiste linije, prirodne materijale i pažljivo balansirane detalje nastaju interijeri koji djeluju jednostavno, promišljeno i prirodno povezano s prostorom. Fokus je na svjetlu, teksturama i proporcijama koje prostoru daju osjećaj ravnoteže i trajnosti.',
-  },
-  {
-    icon: Heart,
-    title: 'Personaliziran dizajn',
-    desc: 'Svaki prostor ima svoj ritam, način korištenja i karakter. Zato svaki projekt razvijam individualno, kroz razumijevanje prostora, svakodnevnih navika i osjećaja koji interijer treba stvarati ljudima koji u njemu borave. Rezultat su prostori oblikovani za stvarni život, a ne prolazne trendove.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Osjećaj za prostor',
-    desc: 'Kroz školovanje, iskustvo i dugogodišnji rad u interijerima razvila sam razumijevanje prostora, svjetla i načina na koji interijer funkcionira kroz svakodnevni život. Vjerujem u prostore koji djeluju smireno, prirodno i dugoročno ugodno za boravak, s jasno definiranim detaljima, organizacijom prostora i estetikom koja traje.',
-  },
-]
+type Props = {
+  hero?: SubpageHeroBlock
+  zorana?: AboutZoranaBlock
+  zoranaImageUrl?: string
+  zoranaImageAlt?: string
+  approach?: AboutApproachBlock
+  approachIntroImageUrl?: string
+  approachIntroImageAlt?: string
+  philosophyImageUrl?: string
+  philosophyImageAlt?: string
+  processImageUrl?: string
+  processImageAlt?: string
+  cta?: SubpageCtaBlock
+}
 
-export default function AboutClient() {
+export default function AboutClient({
+  hero,
+  zorana,
+  zoranaImageUrl,
+  zoranaImageAlt,
+  approach,
+  approachIntroImageUrl,
+  approachIntroImageAlt,
+  philosophyImageUrl,
+  philosophyImageAlt,
+  processImageUrl,
+  processImageAlt,
+  cta,
+}: Props) {
   return (
     <>  
       {/* Hero */}
-      <section
+      {hero ? <SubpageHeroSection content={hero} /> : <section
         className="relative pt-36 pb-20 md:pt-44 md:pb-28"
         style={{ background: 'var(--bg-dark)' }}
       >
@@ -77,10 +90,12 @@ export default function AboutClient() {
             </motion.p>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Main about */}
-      <section className="section" style={{ background: 'var(--bg)' }}>
+      {zorana && zoranaImageUrl ? (
+        <AboutZoranaSection content={zorana} imageUrl={zoranaImageUrl} imageAlt={zoranaImageAlt} />
+      ) : <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-zid">
           <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-14 lg:gap-16 xl:gap-20 items-start">
 
@@ -165,115 +180,22 @@ Ne stvaram prostore oblikovane trendovima, već interijere koji imaju ravnotežu
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
-      {/* Studio philosophy */}
-      <section className="section" style={{ background: 'var(--bg-alt)' }}>
-        <div className="container-zid">
-          <div className="text-center mb-16">
-            <motion.div
-              className="section-badge mb-5 mx-auto"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease }}
-            >
-              Dizajn koji inspirira
-            </motion.div>
-            <motion.h2
-              className="heading-xl mb-5"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease, delay: 0.1 }}
-            >
-              Dobrodošli u{' '}
-              <em>ZID studio</em>
-            </motion.h2>
-            <motion.div
-              className="max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease, delay: 0.2 }}
-            >
-              <p
-                className="font-display font-light mb-5"
-                style={{
-                  fontSize: 'clamp(1.4rem, 2.4vw, 2rem)',
-                  lineHeight: 1.35,
-                  color: 'var(--text)',
-                }}
-              >
-                Dobar prostor ne nastaje slučajno.
-              </p>
-              <p className="body-lg mb-4" style={{ lineHeight: 1.8 }}>
-                Iza svakog interijera stoji razumijevanje prostora, jasno planiranje i pažljivo
-                vođena realizacija, od prve ideje do izvedbe na terenu.
-              </p>
-              <p className="body-lg" style={{ lineHeight: 1.8 }}>
-                Kroz Studio za dizajn interijera ZID cilj mi je stvarati prostore koji djeluju
-                smireno, povezano i prirodno uklopljeno u način života ljudi koji u njima borave.
-              </p>
-            </motion.div>
-          </div>
+      {/* Approach */}
+      {approach && approachIntroImageUrl && philosophyImageUrl && processImageUrl && (
+        <AboutApproachSection
+          content={approach}
+          introImageUrl={approachIntroImageUrl}
+          introImageAlt={approachIntroImageAlt}
+          philosophyImageUrl={philosophyImageUrl}
+          philosophyImageAlt={philosophyImageAlt}
+          processImageUrl={processImageUrl}
+          processImageAlt={processImageAlt}
+        />
+      )}
 
-          {/* Values grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {values.map(({ icon: Icon, title, desc }, i) => (
-              <motion.div
-                key={title}
-                className="card p-8 text-center"
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, ease, delay: i * 0.12 }}
-              >
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                  style={{ background: 'var(--bg-alt)', color: 'var(--brand-dark)' }}
-                >
-                  <Icon size={24} strokeWidth={1.5} />
-                </div>
-                <h3 className="heading-md mb-3">{title}</h3>
-                <p className="body-md text-justify" style={{ fontSize: '0.92rem', lineHeight: 1.65 }}>{desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section-sm" style={{ background: 'var(--bg)' }}>
-        <div className="container-zid flex flex-col md:flex-row items-center justify-between gap-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease }}
-          >
-            <h2
-              className="font-display font-light"
-              style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', letterSpacing: '-0.02em', color: 'var(--text)' }}
-            >
-              Vaša <em>vizija</em> je naš cilj
-            </h2>
-            <p className="font-sans font-light mt-2" style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-              Prve konzultacije su besplatne — bez obaveza.
-            </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease, delay: 0.15 }}
-          >
-            <Link href="/kontakt" className="btn btn-primary btn-lg flex-shrink-0" style={{ borderRadius: '0.625rem' }}>
-              Kontaktiraj nas
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+      <SubpageCTASection content={cta} />
     </>
   )
 }

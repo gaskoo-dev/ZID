@@ -79,7 +79,7 @@ export default function Header({
             paddingRight: 0,
           }}
           animate={{
-            width: scrolled ? '70%' : '100%',
+            width: scrolled ? '76%' : '100%',
             borderRadius: scrolled ? 999 : 0,
             background: light && !scrolled ? 'rgba(245,241,238,0)' : 'rgba(245,241,238,0.78)',
             borderColor: light && !scrolled ? 'rgba(209,196,183,0)' : 'rgba(209,196,183,0.35)',
@@ -93,7 +93,7 @@ export default function Header({
             WebkitBackdropFilter: light && !scrolled ? 'none' : 'blur(24px) saturate(180%)',
             borderWidth: 1,
             borderStyle: 'solid',
-            maxWidth: scrolled ? 900 : undefined,
+            maxWidth: scrolled ? 980 : undefined,
           }}
         >
           <div className={scrolled ? '' : 'container-zid'}>

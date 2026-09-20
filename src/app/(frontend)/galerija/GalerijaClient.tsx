@@ -2,10 +2,8 @@
 import React, { useState } from 'react'
 import { motion } from 'motion/react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { ZoomIn } from 'lucide-react'
 import { ease } from '@/lib/animations'
-import { badgeStyle, badgeDotStyle } from '@/lib/styleConstants'
 import ImageLightbox from '@/components/ImageLightbox'
 
 const GALLERY_PAGE_SIZE = 9
@@ -37,25 +35,6 @@ export default function GalerijaClient({
 
   return (
     <>
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-20" style={{ background: 'var(--bg-dark)' }}>
-        <div className="container-zid">
-          <div className="max-w-2xl">
-            <motion.div className="mb-6" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-              <span className="inline-flex items-center gap-2 font-sans" style={badgeStyle}>
-                <span style={badgeDotStyle} />
-                Naši radovi
-              </span>
-            </motion.div>
-            <motion.h1 className="font-display font-light text-white mb-6" style={{ fontSize: 'clamp(2.75rem, 6vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.025em' }} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, ease, delay: 0.1 }}>
-              <em style={{ color: 'var(--brand-light)' }}>Galerija</em>
-            </motion.h1>
-            <motion.p className="font-sans font-light" style={{ fontSize: '1.0625rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
-              Pogledajte odabrane projekte — svaki s vlastitom pričom i karakterom.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
       <div style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
         <div className="container-zid py-4">
           <div className="flex flex-wrap gap-2">
@@ -100,16 +79,6 @@ export default function GalerijaClient({
               </button>
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="section-sm" style={{ background: 'var(--bg-alt)' }}>
-        <div className="container-zid flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <h2 className="font-display font-light" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', letterSpacing: '-0.02em', color: 'var(--text)' }}>Sviđa vam se što vidite?</h2>
-            <p className="font-sans font-light mt-2" style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>Kontaktirajte nas i zajedno osmislimo savršen prostor za vas.</p>
-          </div>
-          <Link href="/kontakt" className="btn btn-primary btn-lg flex-shrink-0" style={{ borderRadius: '0.625rem' }}>Kontaktiraj nas</Link>
         </div>
       </section>
 

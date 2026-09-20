@@ -2,9 +2,11 @@ import { getPayloadClient, getMediaUrl } from '@/lib/payload'
 import ContactClient from '@/components/ContactClient'
 import LexicalContent from '@/components/LexicalContent'
 import type { Metadata } from 'next'
-import type { Form, Header as HeaderType, Footer as FooterType } from '../../../../payload-types'
+import type { Form } from '../../../../payload-types'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { SITE_URL } from '@/lib/constants'
+import SubpageHeroSection from '@/components/SubpageHeroSection'
+import SubpageCTASection from '@/components/SubpageCTASection'
 
 export const revalidate = 3600
 
@@ -41,19 +43,31 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function KontaktPage() {
   const payload = await getPayloadClient()
 
-  const [{ docs }, headerData, footerData] = await Promise.all([
+  const [{ docs }, { docs: pageDocs }] = await Promise.all([
     payload.find({ collection: 'forms', limit: 1 }),
-    payload.findGlobal({ slug: 'header' }),
-    payload.findGlobal({ slug: 'footer' }),
+    payload.find({
+      collection: 'pages',
+      where: { slug: { equals: 'kontakt' } },
+      depth: 1,
+      limit: 1,
+    }),
   ])
 
   const form = (docs[0] as Form) ?? null
-  const phoneNumber = (headerData as HeaderType).phoneNumber ?? '+385 21 000 000'
-  const email = (footerData as FooterType).email ?? 'info@zidinterijeri.hr'
 
   const confirmationMessage = form?.confirmationMessage
     ? <LexicalContent content={form.confirmationMessage as SerializedEditorState} />
     : null
 
-  return <ContactClient form={form} confirmationMessage={confirmationMessage} phoneNumber={phoneNumber} email={email} />
+  const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
+  const contactInfo = pageDocs[0]?.layout?.find((block) => block.blockType === 'contactInfo')
+
+  return (
+    <>
+      {hero && <SubpageHeroSection content={hero} />}
+      <ContactClient form={form} confirmationMessage={confirmationMessage} contactInfo={contactInfo} />
+      <SubpageCTASection content={cta} />
+    </>
+  )
 }
