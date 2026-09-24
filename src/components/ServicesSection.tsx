@@ -75,7 +75,7 @@ export default function ServicesSection({ content }: { content?: ServicesHomeBlo
                 <h3 className="heading-md mb-3" style={{ color: 'var(--text)' }}>
                   {service.title}
                 </h3>
-                <div className="body-md text-justify" style={{ lineHeight: 1.7 }}>
+                <div className="body-md" style={{ lineHeight: 1.7 }}>
                   <LexicalContent content={service.description} className="services-richtext" />
                 </div>
 

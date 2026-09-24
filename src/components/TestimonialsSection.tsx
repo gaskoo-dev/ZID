@@ -117,7 +117,7 @@ export default function TestimonialsSection({ content }: { content?: Testimonial
             </motion.div>
           </AnimatePresence>
 
-          <div className="relative z-10 min-h-[9rem]">
+          <div className="relative z-10 min-h-[5rem] md:min-h-[6rem]">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.blockquote
                 key={current}
@@ -135,7 +135,7 @@ export default function TestimonialsSection({ content }: { content?: Testimonial
           </div>
 
           {total > 1 && (
-            <div className="relative z-10 mt-10">
+            <div className="relative z-10 mt-6">
               <div className="mb-4 flex justify-end gap-2">
                 <NavButton onClick={() => goTo((current - 1 + total) % total, -1)} label="Prethodna recenzija">
                   <ArrowLeft size={15} aria-hidden="true" />

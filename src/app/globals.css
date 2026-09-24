@@ -99,11 +99,11 @@
 
   /* Section spacing */
   .section {
-    @apply py-20 md:py-28 lg:py-32;
+    @apply py-10 md:py-14 lg:py-16;
   }
 
   .section-sm {
-    @apply py-12 md:py-16 lg:py-20;
+    @apply py-6 md:py-8 lg:py-10;
   }
 
   /* Section badge — UNTITLED UI pattern */
@@ -156,7 +156,7 @@
   }
 
   .body-md {
-    @apply font-sans text-text-md leading-relaxed;
+    @apply font-sans text-text-sm leading-relaxed;
     color: var(--text-muted);
   }
 
@@ -465,7 +465,7 @@
   color: var(--text-muted);
   font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .faq-richtext > :first-child {
@@ -590,7 +590,7 @@
   color: rgba(255, 255, 255, 0.78);
   font-family: var(--font-dm-sans), Poppins, system-ui, sans-serif;
   font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .cta-home-richtext,
@@ -782,26 +782,30 @@
 }
 
 .quote-richtext,
-.quote-richtext :where(p, h2, h3, h4, blockquote, ul, ol) {
+.quote-richtext .payload-richtext,
+.quote-richtext .payload-richtext p {
   color: inherit;
   font-family: inherit;
   font-size: inherit;
-  font-weight: inherit;
   line-height: inherit;
   letter-spacing: inherit;
 }
 
+.quote-richtext .payload-richtext :where(h1, h2, h3, h4, h5, h6, blockquote, ul, ol) {
+  color: inherit;
+}
+
 .quote-richtext > :first-child,
-.quote-richtext :where(p, h2, h3, h4, blockquote, ul, ol):first-child {
+.quote-richtext :where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol):first-child {
   margin-top: 0;
 }
 
 .quote-richtext > :last-child,
-.quote-richtext :where(p, h2, h3, h4, blockquote, ul, ol):last-child {
+.quote-richtext :where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol):last-child {
   margin-bottom: 0;
 }
 
-.quote-richtext :where(p, h2, h3, h4, blockquote, ul, ol) {
+.quote-richtext :where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol) {
   margin-bottom: 0.65em;
 }
 
@@ -817,6 +821,19 @@
   color: #CDB9AF;
   text-decoration: underline;
   text-underline-offset: 0.16em;
+}
+
+.quote-richtext blockquote {
+  border-left-color: rgba(205, 185, 175, 0.75);
+}
+
+.quote-richtext code {
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+}
+
+.quote-richtext hr {
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .projects-cta {
@@ -880,7 +897,7 @@
   font-family: var(--font-dm-sans), Poppins, system-ui, sans-serif;
   font-size: 0.9375rem;
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .footer-richtext > :first-child { margin-top: 0; }
@@ -1082,19 +1099,19 @@
 .payload-richtext {
   color: var(--text-muted);
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .payload-richtext > * + *,
 .payload-richtext .payload-richtext > * + * {
-  margin-top: 1.15rem;
+  margin-top: 0.55rem;
 }
 
 .payload-richtext p {
   color: var(--text-muted);
   font-weight: 300;
-  line-height: 1.85;
+  line-height: 1.6;
 }
 
 .payload-richtext h1,
@@ -1253,7 +1270,7 @@
 .payload-richtext .list-item-checkbox label {
   color: var(--text-muted);
   font-weight: 300;
-  line-height: 1.75;
+  line-height: 1.6;
 }
 
 .payload-richtext .list-item-checkbox-checked label {
@@ -1337,7 +1354,7 @@
 .about-zorana-richtext .payload-richtext p {
   color: var(--text-muted);
   font-size: clamp(0.95rem, 1.05vw, 1.02rem);
-  line-height: 1.72;
+  line-height: 1.6;
   text-align: justify;
 }
 
@@ -1377,7 +1394,7 @@
   font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .subpage-cta-section {
@@ -1401,7 +1418,7 @@
   font-family: var(--font-sans), sans-serif;
   font-size: 1rem;
   font-weight: 300;
-  line-height: 1.8;
+  line-height: 1.6;
 }
 
 .contact-info-description .payload-richtext > :first-child {
@@ -1474,8 +1491,7 @@
 .services-page-richtext .payload-richtext p {
   color: var(--text-muted);
   font-size: clamp(0.96rem, 1.05vw, 1.025rem);
-  line-height: 1.78;
-  text-align: justify;
+  line-height: 1.6;
 }
 
 .services-page-richtext .payload-richtext strong,
@@ -1533,6 +1549,10 @@
   line-height: 1.45;
 }
 
+.services-page-service .payload-richtext {
+  text-align: left;
+}
+
 .services-page-result {
   margin-top: 2rem;
   padding-top: 1.5rem;
@@ -1543,7 +1563,7 @@
   color: var(--text-muted);
   font-family: var(--font-sans), sans-serif;
   font-size: 0.95rem;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .services-page-includes {
@@ -1625,7 +1645,7 @@
   color: var(--text-muted);
   font-family: var(--font-sans), sans-serif;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .services-page-process-panel {
@@ -1745,7 +1765,7 @@
   color: rgba(255, 255, 255, 0.8);
   font-family: var(--font-sans), sans-serif;
   font-size: 0.9rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 @media (max-width: 1023px) {
@@ -1807,10 +1827,6 @@
     padding: 1.25rem;
   }
 
-  .services-page-richtext .payload-richtext p {
-    text-align: left;
-  }
-
   .services-page-service {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -1861,8 +1877,12 @@
 .about-approach-richtext .payload-richtext p {
   color: var(--text-muted);
   font-size: clamp(0.95rem, 1vw, 1.02rem);
-  line-height: 1.78;
+  line-height: 1.6;
   text-align: justify;
+}
+
+.about-approach-richtext .payload-richtext > * + * {
+  margin-top: 0.55rem;
 }
 
 .about-approach-richtext .payload-richtext strong {
@@ -1890,7 +1910,7 @@
 }
 
 .about-approach-intro-row {
-  margin-top: clamp(4rem, 8vw, 7rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .about-approach-row:last-child {
