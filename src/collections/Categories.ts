@@ -1,7 +1,14 @@
 import type { CollectionConfig } from 'payload'
+import { revalidatePath } from 'next/cache'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  orderable: true,
+  defaultSort: '_order',
+  hooks: {
+    afterChange: [() => { revalidatePath('/', 'layout') }],
+    afterDelete: [() => { revalidatePath('/', 'layout') }],
+  },
   labels: {
     singular: 'Kategorija',
     plural: 'Kategorije',

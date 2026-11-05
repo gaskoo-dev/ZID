@@ -4,23 +4,8 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { ArrowLeft, Compass, MoveUpRight } from 'lucide-react'
-import { Bodoni_Moda, Poppins } from 'next/font/google'
+import { bodoniModa, poppins } from '@/lib/fonts'
 import './globals.css'
-
-const bodoniModa = Bodoni_Moda({
-  subsets: ['latin-ext'],
-  variable: '--font-fraunces',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-})
-
-const poppins = Poppins({
-  subsets: ['latin-ext'],
-  variable: '--font-dm-sans',
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-})
 
 export default function NotFound() {
   const [isHovered, setIsHovered] = useState(false)

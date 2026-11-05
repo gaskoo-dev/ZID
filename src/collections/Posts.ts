@@ -1,10 +1,13 @@
 import { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
 import { formatSlug } from '@/lib/formatSlug'
+import { slugField } from '@/lib/slugField'
 import { fullLexicalEditor } from '@/lib/fullLexicalEditor'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
+  orderable: true,
+  defaultSort: '_order',
   labels: {
     singular: 'Blog post',
     plural: 'Blog posts',
@@ -31,12 +34,14 @@ export const Posts: CollectionConfig = {
     ],
     afterChange: [
       ({ doc }) => {
+        revalidatePath('/', 'layout')
         revalidatePath('/blog')
         if (doc?.slug) revalidatePath(`/blog/${doc.slug}`)
       },
     ],
     afterDelete: [
       ({ doc }) => {
+        revalidatePath('/', 'layout')
         revalidatePath('/blog')
         if (doc?.slug) revalidatePath(`/blog/${doc.slug}`)
       },
@@ -49,16 +54,7 @@ export const Posts: CollectionConfig = {
       required: true,
       label: 'Naslov članka',
     },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: {
-        position: 'sidebar',
-      },
-    },
+    slugField(),
     {
       name: 'category',
       type: 'relationship',

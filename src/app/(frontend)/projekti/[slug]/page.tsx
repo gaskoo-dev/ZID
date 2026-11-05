@@ -63,7 +63,7 @@ export default async function SingleProjectPage({ params }: { params: Promise<{ 
     collection: 'projects',
     where: { slug: { not_equals: slug } },
     limit: 2,
-    sort: '-createdAt',
+    sort: '_order',
   })
 
   const coverUrl = getMediaUrl(project.img)

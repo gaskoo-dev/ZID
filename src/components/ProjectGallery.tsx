@@ -147,11 +147,10 @@ export default function ProjectGallery({ images, videos, projectTitle }: Props) 
                 <motion.button
                   key={i}
                   onClick={() => setImageIndex(i)}
-                  className="relative overflow-hidden group cursor-zoom-in"
+                  className={`relative overflow-hidden group cursor-zoom-in ${i === 0 ? 'md:col-span-2' : ''}`}
                   style={{
                     borderRadius: '0.875rem',
-                    aspectRatio: i === 0 ? '16/10' : i === 3 ? '16/10' : '4/5',
-                    gridColumn: i === 0 ? 'span 2' : undefined,
+                    aspectRatio: i === 0 ? '16/10' : '4/5',
                     display: 'block',
                     width: '100%',
                   }}

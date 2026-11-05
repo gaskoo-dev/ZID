@@ -59,7 +59,7 @@ export default async function GalerijaPage() {
   const { docs: galleryDocs } = await payload.find({
     collection: 'gallery',
     limit: 50,
-    sort: '-createdAt',
+    sort: '_order',
   })
 
   const photos: Photo[] = galleryDocs.map((item) => ({

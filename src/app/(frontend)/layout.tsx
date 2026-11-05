@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bodoni_Moda, Poppins } from 'next/font/google'
+import { bodoniModa, poppins } from '@/lib/fonts'
 import '../globals.css'
 import HeaderWrapper from '@/components/HeaderWrapper'
 import FooterWrapper from '@/components/FooterWrapper'
@@ -9,21 +9,6 @@ import BackToTop from '@/components/BackToTop'
 import React from 'react'
 import JsonLd from '@/components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
-
-const bodoniModa = Bodoni_Moda({
-  subsets: ['latin-ext'],
-  variable: '--font-fraunces',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-})
-
-const poppins = Poppins({
-  subsets: ['latin-ext'],
-  variable: '--font-dm-sans',
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-})
 
 // SITE_URL imported from @/lib/constants
 

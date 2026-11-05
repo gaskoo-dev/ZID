@@ -63,7 +63,7 @@ export default async function BlogPage() {
   const { docs } = await payload.find({
     collection: 'posts',
     limit: 100,
-    sort: '-date',
+    sort: '_order',
   })
 
   if (docs.length === 100) {

@@ -53,7 +53,7 @@ export default async function HomePage() {
     payload.find({
       collection: 'projects',
       where: { featured: { equals: true } },
-      sort: 'order',
+      sort: '_order',
       limit: 12,
     }),
     payload.find({

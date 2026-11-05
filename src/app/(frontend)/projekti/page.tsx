@@ -63,7 +63,7 @@ export default async function ProjektiPage() {
   const { docs } = await payload.find({
     collection: 'projects',
     limit: 100,
-    sort: 'order', // Ensure chronological order
+    sort: '_order',
   })
 
   if (docs.length === 100) {

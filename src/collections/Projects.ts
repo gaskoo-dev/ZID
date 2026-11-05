@@ -1,10 +1,13 @@
 import { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
 import { formatSlug } from '@/lib/formatSlug'
+import { slugField } from '@/lib/slugField'
 import { fullLexicalEditor } from '@/lib/fullLexicalEditor'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
+  orderable: true,
+  defaultSort: '_order',
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'year', 'updatedAt'],
@@ -27,12 +30,14 @@ export const Projects: CollectionConfig = {
     ],
     afterChange: [
       ({ doc }) => {
+        revalidatePath('/', 'layout')
         revalidatePath('/projekti')
         if (doc?.slug) revalidatePath(`/projekti/${doc.slug}`)
       },
     ],
     afterDelete: [
       ({ doc }) => {
+        revalidatePath('/', 'layout')
         revalidatePath('/projekti')
         if (doc?.slug) revalidatePath(`/projekti/${doc.slug}`)
       },
@@ -45,16 +50,7 @@ export const Projects: CollectionConfig = {
       required: true,
       label: 'Naziv projekta',
     },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: {
-        position: 'sidebar',
-      },
-    },
+    slugField(),
     {
       name: 'category',
       type: 'relationship',
@@ -113,6 +109,10 @@ export const Projects: CollectionConfig = {
       name: 'gallery',
       type: 'array',
       label: 'Galerija projekta',
+      admin: {
+        initCollapsed: true,
+        description: 'Presloži stavke povlačenjem. Dodaj slike ili videozapise kao zasebne stavke.',
+      },
       fields: [
         {
           name: 'type',
@@ -179,10 +179,10 @@ export const Projects: CollectionConfig = {
     {
       name: 'order',
       type: 'number',
-      label: 'Redoslijed prikaza',
+      label: 'Stari redoslijed prikaza',
       admin: {
-        position: 'sidebar',
-        description: 'Manji broj = prikazuje se prvi. Koristite za određivanje redoslijeda na naslovnici i stranici projekata.',
+        hidden: true,
+        readOnly: true,
       },
     },
   ],

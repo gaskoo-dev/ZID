@@ -1,6 +1,7 @@
 import { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
 import { formatSlug } from '@/lib/formatSlug'
+import { slugField } from '@/lib/slugField'
 import { HeroUIHome } from '@/blocks/HeroUIHome'
 import { ServicesHome } from '@/blocks/ServicesHome'
 import { ApproachHome } from '@/blocks/ApproachHome'
@@ -60,16 +61,7 @@ export const Pages: CollectionConfig = {
       required: true,
       label: 'Naziv stranice',
     },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: {
-        position: 'sidebar',
-      },
-    },
+    slugField(),
     {
       name: 'layout',
       type: 'blocks',

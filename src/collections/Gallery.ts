@@ -3,6 +3,8 @@ import { revalidatePath } from 'next/cache'
 
 export const Gallery: CollectionConfig = {
     slug: 'gallery',
+    orderable: true,
+    defaultSort: '_order',
     labels: {
         singular: 'Galerija stavka',
         plural: 'Galerija',

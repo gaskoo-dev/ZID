@@ -62,7 +62,7 @@ export default async function SingleBlogPage({ params }: { params: Promise<{ slu
     collection: 'posts',
     where: { slug: { not_equals: slug } },
     limit: 2,
-    sort: '-date',
+    sort: '_order',
   })
 
   const coverUrl = getMediaUrl(post.img)
