@@ -187,7 +187,7 @@ export default function HeroSection({ content }: { content?: HeroContent }) {
       </div>
 
       {/* Carousel counter and controls */}
-      <motion.div
+      {heroImages.length > 1 && <motion.div
         className="absolute bottom-8 right-6 md:bottom-10 md:right-28 lg:right-36 z-20 flex items-center gap-5"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -228,7 +228,7 @@ export default function HeroSection({ content }: { content?: HeroContent }) {
             </svg>
           </button>
         </div>
-      </motion.div>
+      </motion.div>}
 
       {/* Scroll indicator */}
       <motion.a

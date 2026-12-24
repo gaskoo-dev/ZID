@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 import SubpageHeroSection from '@/components/SubpageHeroSection'
 import SubpageCTASection from '@/components/SubpageCTASection'
+import LexicalContent from '@/components/LexicalContent'
 
 export const revalidate = 60
 
@@ -88,11 +89,23 @@ export default async function ProjektiPage() {
     .map((cat) => cat.title)]
 
   const hero = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageHero')
+  const intro = pageDocs[0]?.layout?.find((block) => block.blockType === 'projectsHome')
   const cta = pageDocs[0]?.layout?.find((block) => block.blockType === 'subpageCta')
 
   return (
     <>
       {hero && <SubpageHeroSection content={hero} />}
+      {intro && (
+        <section className="section-sm" style={{ background: 'var(--bg)' }}>
+          <div className="container-zid">
+            <div className="section-badge mb-4">{intro.eyebrow}</div>
+            <h2 className="heading-lg mb-5 max-w-3xl text-balance">{intro.heading}</h2>
+            <div className="body-lg max-w-3xl">
+              <LexicalContent content={intro.description} />
+            </div>
+          </div>
+        </section>
+      )}
       <ProjectsList projects={projectCards} categories={filteredCategories} />
       <SubpageCTASection content={cta} />
     </>

@@ -51,12 +51,12 @@ export default function Footer({ content, logoUrl }: { content: FooterGlobal; lo
             transition={{ duration: 0.9, ease }}
           >
             {logoUrl && (
-              <Link href={content.logoHref} className="inline-flex mb-7 relative" style={{ height: 78, width: 86 }}>
+              <Link href={content.logoHref} className="inline-flex mb-7 relative" style={{ height: 116, width: 128 }}>
                 <Image
                   src={logoUrl}
                   alt={content.logoAlt}
                   fill
-                  sizes="86px"
+                  sizes="128px"
                   className="object-contain"
                   style={{ filter: 'brightness(0) invert(1)', opacity: 0.85 }}
                 />
