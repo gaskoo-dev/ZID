@@ -640,7 +640,7 @@ export interface TestimonialsHomeBlock {
   };
   testimonials: {
     name: string;
-    location: string;
+    location?: string | null;
     rating: number;
     quote: {
       root: {

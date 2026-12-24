@@ -42,10 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     '',
     '/o-nama',
+    '/usluge',
     '/kontakt',
     '/galerija',
     '/projekti',
     '/blog',
+    '/faq',
     '/pravila-privatnosti',
   ].map((route) => ({
     url: `${baseUrl}${route}`,

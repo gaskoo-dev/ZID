@@ -85,7 +85,6 @@ export const TestimonialsHome: Block = {
           name: 'location',
           type: 'text',
           label: 'Lokacija',
-          required: true,
         },
         {
           name: 'rating',

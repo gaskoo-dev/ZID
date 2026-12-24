@@ -106,9 +106,9 @@ export default function TestimonialsSection({ content }: { content?: Testimonial
               <div className="font-sans font-medium" style={{ fontSize: '0.9375rem', color: 'var(--text)' }}>
                 {testimonial.name}
               </div>
-              <div className="mt-1 font-sans" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
+              {testimonial.location && <div className="mt-1 font-sans" style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
                 {testimonial.location}
-              </div>
+              </div>}
               <div className="mt-3 flex gap-1" role="img" aria-label={`${rating} od 5 zvjezdica`}>
                 {Array.from({ length: rating }, (_, index) => (
                   <Star key={index} size={13} fill="var(--brand-dark)" color="var(--brand-dark)" aria-hidden="true" />

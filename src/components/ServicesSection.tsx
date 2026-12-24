@@ -32,13 +32,13 @@ export default function ServicesSection({ content }: { content?: ServicesHomeBlo
             {content.eyebrow}
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.8fr)] lg:items-start gap-2">
-            <motion.h2 className="heading-xl services-heading text-balance" variants={fadeUp}>
-              <span className="block xl:whitespace-nowrap">{content.heading}</span>
-              <em className="block xl:whitespace-nowrap">{content.accentHeading}</em>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.8fr)] lg:items-start lg:gap-12">
+            <motion.h2 className="heading-xl services-heading min-w-0 break-words text-balance" variants={fadeUp}>
+              <span className="block">{content.heading}</span>
+              <em className="block">{content.accentHeading}</em>
             </motion.h2>
 
-            <motion.div className="body-lg w-full max-w-[20rem] justify-self-end text-justify lg:pt-1" variants={fadeUp}>
+            <motion.div className="body-lg min-w-0 w-full max-w-[32rem] break-words text-justify lg:max-w-[20rem] lg:justify-self-end lg:pt-1" variants={fadeUp}>
               <LexicalContent content={content.introDescription} className="services-richtext" />
             </motion.div>
           </div>
