@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { revalidatePath } from 'next/cache'
 import { fullLexicalEditor } from '@/lib/fullLexicalEditor'
 
 const defaultBrandDescription = {
@@ -29,6 +30,14 @@ export const Footer: GlobalConfig = {
   label: 'Footer (Podnožje)',
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [
+      ({ doc, context }) => {
+        if (!context.skipRevalidate) revalidatePath('/', 'layout')
+        return doc
+      },
+    ],
   },
   fields: [
     {
